@@ -63,14 +63,7 @@ body.desset-consumer{margin:0;background:#fff;color:#000000;min-height:100svh;di
 .consumer-compact .consumer-web svg{width:16px;height:16px;flex:none}
 .consumer-compact .consumer-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .apps-page.consumer-compact .consumer-stores button{flex-direction:column;gap:4px;min-height:64px}
-.consumer-compact .consumer-stores span{font-size:12px}
 .consumer-compact .consumer-stores strong{font-size:15px}
-.consumer-compact .consumer-access-note{font-size:13px;color:#555;margin:10px 0 0}
-.consumer-compact .consumer-coverage{width:100%;font-size:12px;color:#555;margin:4px 0 0;scroll-margin-top:12px}
-.consumer-compact .consumer-coverage summary{cursor:pointer;min-height:44px;align-content:center;display:list-item;width:max-content;max-width:100%;margin:auto}
-.consumer-compact .consumer-coverage-content{text-align:left;padding:12px 16px;border:1px solid #ddd;border-radius:8px}
-.consumer-compact .consumer-coverage-content dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.consumer-compact .consumer-coverage-content dd{margin:0}
 .consumer-compact .consumer-categories{border-top:1px solid #e5e5e5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:18px max(12px,calc((100% - 760px)/2));gap:8px}
 .consumer-compact .consumer-category{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;min-width:0}
 .consumer-compact .consumer-category svg{color:#b42419}
@@ -99,13 +92,17 @@ body.desset-consumer{margin:0;background:#fff;color:#000000;min-height:100svh;di
 @media(max-width:700px){.apps-page .apps-launcher{--tile:72px;--primary:84px;gap:12px;max-width:calc(100% - 28px)}.apps-page .apps-launcher+.apps-safety{margin-top:36px}}
 @media(prefers-reduced-motion:reduce){.apps-page .apps-launcher>a{transition:none}.apps-page .apps-launcher>a:hover{transform:none}}
 
-/* DESSET NEGOCIOS — exact owner-approved yellow variant; only the supplier page and its directory tile. */
-.desset-merchant .consumer-header .consumer-brand{color:#000000}
-.desset-merchant .apps-page.consumer-compact .merchant-app-icon{width:clamp(112px,12vw,144px);height:auto;aspect-ratio:1;border-radius:20%;margin:0 0 14px;background:#fff;color:#000000;border:1px solid #e5e5e5}
-.desset-merchant .merchant-app-icon svg{width:43%;height:43%}
-.desset-merchant .apps-page.consumer-compact .consumer-accesses .consumer-web{background:#FFC62F;color:#000000}
-.desset-merchant .consumer-compact .consumer-category svg{color:#916500}
-.desset-merchant .merchant-app-icon{overflow:hidden}.desset-merchant .merchant-app-icon img{display:block;width:100%;height:100%;object-fit:contain}
+/* 5eller: Prueba 35, merchant only. */
+body.desset-merchant,.desset-merchant .apps-page,.desset-merchant .consumer-header,.desset-merchant .consumer-footer{background:#F8F7FC;color:#272334}
+.desset-merchant .consumer-header{justify-content:flex-end;border-bottom:0}
+.desset-merchant .consumer-header a,.desset-merchant .consumer-subtitle,.desset-merchant .consumer-footer a,.desset-merchant .consumer-footer p{color:#655E72}
+.desset-merchant .apps-page .merchant-app-icon{width:clamp(220px,34vw,320px);height:auto;max-width:100%;margin:0 0 14px;background:none;color:#6741C9}
+.desset-merchant .merchant-app-icon svg{width:100%;height:auto}
+.desset-merchant .apps-page.consumer-compact .consumer-accesses .consumer-web{background:#6741C9;color:#fff}
+.desset-merchant .apps-page.consumer-compact .consumer-stores button{background:#fff;color:#272334;border:1px solid #E0DAEE}
+.desset-merchant .consumer-category svg{color:#6741C9}
+.desset-merchant .consumer-categories{border-color:#E0DAEE}
+.desset-merchant :focus-visible{outline-color:#6741C9}
 .desset-merchant .consumer-compact .consumer-categories{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:480px){.desset-merchant .consumer-compact .consumer-categories{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:16px}.desset-merchant .consumer-category{grid-column:span 2}.desset-merchant .consumer-category:nth-child(4){grid-column:2/span 2}}
 .apps-page .apps-launcher>a.apps-icon-negocios{background:#fff;border-color:#e0e0e0}

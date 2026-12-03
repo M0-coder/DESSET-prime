@@ -12,16 +12,10 @@ test("institutional contact distinguishes app orientation from active correspond
 test("unpublished app store access and business incorporation never claim operational availability",()=>{
  for(const name of ["clientes","comercios"]){
   const html=read("aplicaciones-"+name+".html");
-  if(name==="clientes"){
-   assert.doesNotMatch(html,/Previsto en|Accesos previstos|Disponibilidad y cobertura/);
-   assert.match(html,/<button type="button" disabled><strong>Google Play<\/strong><\/button>/);
-   assert.match(html,/<button type="button" disabled><strong>App Store<\/strong><\/button>/);
-   assert.equal((html.match(/<button[^>]* disabled>/g)||[]).length,3);
-  }else{
-   assert.match(html,/Accesos previstos, todavía no operativos/);
-   assert.match(html,/<button type="button" disabled><span>Previsto en<\/span><strong>Google Play/);
-   assert.match(html,/<button type="button" disabled><span>Previsto en<\/span><strong>App Store/);
-  }
+  assert.doesNotMatch(html,/Previsto en|Accesos previstos|Disponibilidad y cobertura/);
+  assert.match(html,/<button type="button" disabled><strong>Google Play<\/strong><\/button>/);
+  assert.match(html,/<button type="button" disabled><strong>App Store<\/strong><\/button>/);
+  assert.equal((html.match(/<button[^>]* disabled>/g)||[]).length,3);
   assert.doesNotMatch(html,/href="\.\/contacto\.html">Ayuda<\/a>/);
  }
  assert.match(read("registro-comercios.html"),/el proceso de incorporación se realizará mediante la aplicación/);
