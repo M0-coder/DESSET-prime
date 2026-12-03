@@ -81,6 +81,14 @@ jobs:
             "$RUNNER_TEMP/prime-manual-public" "$RUNNER_TEMP/prime-manual-proof"
           node scripts/verify-prime-manual-package.mjs \
             "$RUNNER_TEMP/prime-manual-public" "$RUNNER_TEMP/prime-manual-proof/prime-manual-release-package.json" "$SOURCE_SHA" NOINDEX
+      - name: Prepare and audit exact Wrangler version without credentials
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/prime-wrangler"
+          printf '{"name":"prime-pages-tool","version":"1.0.0","private":true}\n' > "$RUNNER_TEMP/prime-wrangler/package.json"
+          npm install --prefix "$RUNNER_TEMP/prime-wrangler" --save-exact --ignore-scripts --no-audit --no-fund wrangler@4.171.0
+          npm audit --prefix "$RUNNER_TEMP/prime-wrangler" --audit-level=high
+          "$RUNNER_TEMP/prime-wrangler/node_modules/.bin/wrangler" pages deploy --help >/dev/null
       - name: Test public verifier without networking
         run: node --test tests/prime-live-verification.test.mjs
       - name: Preserve the verified manual package for review (NOT permission to publish)
@@ -180,7 +188,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/prime-wrangler"
           printf '{"name":"prime-pages-tool","version":"1.0.0","private":true}\n' > "$RUNNER_TEMP/prime-wrangler/package.json"
-          npm install --prefix "$RUNNER_TEMP/prime-wrangler" --save-exact --ignore-scripts --no-audit --no-fund wrangler@4.162.0
+          npm install --prefix "$RUNNER_TEMP/prime-wrangler" --save-exact --ignore-scripts --no-audit --no-fund wrangler@4.171.0
           npm audit --prefix "$RUNNER_TEMP/prime-wrangler" --audit-level=high
           "$RUNNER_TEMP/prime-wrangler/node_modules/.bin/wrangler" pages deploy --help >/dev/null
       - name: Check Cloudflare account, unchanged production, domains and rollback target
