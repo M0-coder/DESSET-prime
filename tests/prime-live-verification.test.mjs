@@ -29,7 +29,7 @@ function fixture(t){
  const assets=Object.entries(map).map(([path,value])=>{const b=Buffer.from(value);mkdirSync(dirname(join(dir,path)),{recursive:true});writeFileSync(join(dir,path),b);return {path,bytes:b.length,sha256:hash(b)}});
  const reportPath=join(root,'report.json');writeFileSync(reportPath,JSON.stringify({schema:'desset-prime-manual-release-package-v1',seo_policy:'NOINDEX',production_authorized:false,production_deployed:false,package_files:93,assets,assets_manifest_sha256:hash(Buffer.from(JSON.stringify(assets)))}));
  const requests=[],logs=[];
- const mock=(url,opts)=>{requests.push([url,opts.method]);const p=new URL(url).pathname;const k=p==='/'?'index.html':p==='/empresa'?'empresa.html':companyRoutes.includes(p.slice(1))?p.slice(1)+'.html':p==='/comercios'?'comercios.html':p==='/repartidores'?'repartidores.html':p==='/prime'?'prime.html':p==='/contacto'?'contacto.html':p==='/confianza'?'confianza.html':p==='/noticias'?'noticias.html':p==='/talento'?'talento.html':p==='/en'?'en.html':p==='/registro-comercios'?'registro-comercios.html':p==='/incorporacion-comercios'?'incorporacion-comercios.html':p==='/registro-repartidores'?'registro-repartidores.html':p==='/incorporacion-repartidores'?'incorporacion-repartidores.html':p==='/capacitacion-repartidores'?'capacitacion-repartidores.html':p==='/aplicaciones'?'aplicaciones.html':p==='/aplicaciones-clientes'?'aplicaciones-clientes.html':p==='/aplicaciones-comercios'?'aplicaciones-comercios.html':p==='/aplicaciones-repartidores'?'aplicaciones-repartidores.html':p==='/__desset_prime_missing_path__'?'404.html':p.slice(1);return new Response(map[k]??'missing',{status:k==='404.html'?404:200,headers:{'content-type':'text/html','content-security-policy':"default-src 'self'",'x-content-type-options':'nosniff'}})};
+ const mock=(url,opts)=>{requests.push([url,opts.method]);const u=new URL(url),p=u.pathname;const k=p==='/'?(u.hostname==='desset.lat'?'aplicaciones-clientes.html':'index.html'):p==='/empresa'?'empresa.html':companyRoutes.includes(p.slice(1))?p.slice(1)+'.html':p==='/comercios'?'comercios.html':p==='/repartidores'?'repartidores.html':p==='/prime'?'prime.html':p==='/contacto'?'contacto.html':p==='/confianza'?'confianza.html':p==='/noticias'?'noticias.html':p==='/talento'?'talento.html':p==='/en'?'en.html':p==='/registro-comercios'?'registro-comercios.html':p==='/incorporacion-comercios'?'incorporacion-comercios.html':p==='/registro-repartidores'?'registro-repartidores.html':p==='/incorporacion-repartidores'?'incorporacion-repartidores.html':p==='/capacitacion-repartidores'?'capacitacion-repartidores.html':p==='/aplicaciones'?'aplicaciones.html':p==='/aplicaciones-clientes'?'aplicaciones-clientes.html':p==='/aplicaciones-comercios'?'aplicaciones-comercios.html':p==='/aplicaciones-repartidores'?'aplicaciones-repartidores.html':p==='/__desset_prime_missing_path__'?'404.html':p.slice(1);return new Response(map[k]??'missing',{status:k==='404.html'?404:200,headers:{'content-type':'text/html','content-security-policy':"default-src 'self'",'x-content-type-options':'nosniff'}})};
  return {opts:{publicDir:dir,reportPath,request:mock,attempts:2,delay:0,log:l=>logs.push(l)},requests,logs,mock};
 }
 test('exact public bytes, both hosts, both company paths, revision and 404',async t=>{
@@ -68,11 +68,20 @@ test('actual generated NOINDEX package is accepted, and all six photographs are 
  const requests=[],map=new Map(report.assets.map(a=>[a.path,readFileSync(join(publicDir,a.path))]));
  const request=(url,opts)=>{
   requests.push(url);assert.equal(opts.method,'GET');
-  const p=new URL(url).pathname;
-  const k=p==='/'?'index.html':p==='/__desset_prime_missing_path__'?'404.html':map.has(p.slice(1))?p.slice(1):p.slice(1)+'.html';
+  const u=new URL(url),p=u.pathname;
+  const k=p==='/'?(u.hostname==='desset.lat'?'aplicaciones-clientes.html':'index.html'):p==='/__desset_prime_missing_path__'?'404.html':map.has(p.slice(1))?p.slice(1):p.slice(1)+'.html';
   assert.ok(map.has(k),'unexpected URL '+url);
   return new Response(map.get(k),{status:k==='404.html'?404:200,headers:{'content-type':'text/html','content-security-policy':"default-src 'self'",'x-content-type-options':'nosniff'}});
  };
  assert.equal((await verifyLive({publicDir,reportPath,request,attempts:1,delay:0,log:()=>{}})).result,'PASS');
- for(const origin of ['https://desset.lat','https://www.desset.lat'])for(const path of [...primePhotos,'assets/desset-negocios-app-icon.svg'])assert.ok(requests.includes(origin+'/'+path),path);
+ for(const origin of ['https://desset.lat','https://www.desset.lat','https://corporate.desset.lat'])for(const path of [...primePhotos,'assets/desset-negocios-app-icon.svg'])assert.ok(requests.includes(origin+'/'+path),path);
+});
+
+test('apex and corporate homes cannot be swapped or silently redirected',async t=>{
+ const f=fixture(t);f.opts.request=(url,opts)=>url==='https://desset.lat/'?f.mock('https://corporate.desset.lat/',opts):f.mock(url,opts);
+ await assert.rejects(verifyLive(f.opts),/PUBLIC LIVE FAIL.*desset\.lat\//);
+});
+test('corporate homepage must remain institutional',async t=>{
+ const f=fixture(t);f.opts.request=(url,opts)=>url==='https://corporate.desset.lat/'?f.mock('https://desset.lat/',opts):f.mock(url,opts);
+ await assert.rejects(verifyLive(f.opts),/PUBLIC LIVE FAIL.*corporate\.desset\.lat\//);
 });

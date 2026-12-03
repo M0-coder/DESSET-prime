@@ -12,7 +12,7 @@ const valid={repository:'M0-coder/DESSET-prime',ref:'refs/heads/main',event:'wor
 const project={success:true,result:{name:'desset-institucional',production_branch:'release-approved',
  canonical_deployment:{id:target.recovery_deployment_id,environment:'production',latest_stage:{status:'success'},
   uses_functions:false,deployment_trigger:{type:'ad_hoc',metadata:{commit_dirty:false}}}}};
-const domains={success:true,result:[{name:'desset.lat',status:'active'},{name:'www.desset.lat',status:'active'}]};
+const domains={success:true,result:[{name:'desset.lat',status:'active'},{name:'www.desset.lat',status:'active'},{name:'corporate.desset.lat',status:'active'}]};
 const account='a'.repeat(32),p={projectResponse:project,domainsResponse:domains,previousId:target.recovery_deployment_id,expectedAccount:account,actualAccount:account};
 test('fully explicit manual intent is only ready for fresh live verification',()=>{
  const r=validateReleaseIntent(valid);
@@ -74,6 +74,7 @@ test('changed live deployment, wrong branch and dirty commit fail',()=>{
  assert.equal(validateCloudflareSnapshot({...p,projectResponse:{result:{...project.result,canonical_deployment:{...project.result.canonical_deployment,deployment_trigger:{type:'ad_hoc',metadata:{commit_dirty:true}}}}}}).result,'NO-GO');
 });
 test('inactive domain, functions, bad account or API errors fail',()=>{
+ assert.equal(validateCloudflareSnapshot({...p,domainsResponse:{result:domains.result.slice(0,2)}}).result,'NO-GO');
  assert.equal(validateCloudflareSnapshot({...p,domainsResponse:{result:[domains.result[0],{name:'www.desset.lat',status:'pending'}]}}).result,'NO-GO');
  assert.equal(validateCloudflareSnapshot({...p,projectResponse:{result:{...project.result,canonical_deployment:{...project.result.canonical_deployment,uses_functions:true}}}}).result,'NO-GO');
  assert.equal(validateCloudflareSnapshot({...p,actualAccount:'b'.repeat(32)}).result,'NO-GO');

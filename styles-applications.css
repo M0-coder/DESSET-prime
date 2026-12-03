@@ -110,3 +110,6 @@ body.desset-consumer{margin:0;background:#fff;color:#000000;min-height:100svh;di
 @media(max-width:480px){.desset-merchant .consumer-compact .consumer-categories{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:16px}.desset-merchant .consumer-category{grid-column:span 2}.desset-merchant .consumer-category:nth-child(4){grid-column:2/span 2}}
 .apps-page .apps-launcher>a.apps-icon-negocios{background:#fff;border-color:#e0e0e0}
 .apps-page .apps-launcher>a.apps-icon-negocios img{display:block;width:100%;height:100%;object-fit:contain}
+
+body.desset-consumer-home .consumer-header{justify-content:flex-end;border-bottom:0}
+body.desset-consumer-home .consumer-footer{background:#fff}

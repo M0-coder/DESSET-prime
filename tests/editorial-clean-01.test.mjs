@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
-// Candidate #142: exact text-only changes reviewed against prior blobs. Owner approval remains pending.
+// #142 baseline; #143 owner-requested customer landing corrections only. Publication approval remains separate.
 const approved={
-  "aplicaciones-clientes.html": "276cd3984b871a3dff961ca561050d65765b94cd",
+  "aplicaciones-clientes.html": "341be0494e20db8c4a99fc47f0d696ecbca45736",
   "aplicaciones-comercios.html": "721c447cfd7bb577311e0012afc1666a0ce6c7f2",
   "aplicaciones-repartidores.html": "c6899ff1771948abb63e14a768c61b8e87cc7918",
   "aplicaciones.html": "2bbf4f51efde08229451393145240611200875f9",

@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as sleep} from 'node:timers/promises';
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const origins=['https://desset.lat','https://www.desset.lat'];
+const origins=['https://desset.lat','https://www.desset.lat','https://corporate.desset.lat'];
 const allowed=new Set(origins);
 const headersRequired=['content-security-policy','x-content-type-options'];
 export async function verifyLive({publicDir,reportPath,request=fetch,attempts=5,delay=3000,log=console.log}){
@@ -40,10 +40,11 @@ export async function verifyLive({publicDir,reportPath,request=fetch,attempts=5,
     const {r,url:final,bytes}=await get(url);
     const actual=hash(bytes),bad=[];
     if(r.status!==status)bad.push('HTTP '+r.status+' expected '+status);
+    if(route==='/'&&(new URL(final).origin!==origin||new URL(final).pathname!=='/'))bad.push('homepage host or path changed');
     if(actual!==a.sha256||bytes.length!==a.bytes)bad.push('bytes/SHA256 differ');
     if(html){
      const body=bytes.toString('utf8');
-     const canonical='https://desset.lat'+route.replace(/\.html$/,'');
+     const canonical='https://desset.lat'+(a.path==='index.html'?'/':'/'+a.path.replace(/\.html$/,''));
      if(!body.includes('rel="canonical" href="'+canonical+'"'))bad.push('canonical mismatch');
      if(!body.includes('name="robots" content="noindex,nofollow"'))bad.push('NOINDEX missing');
      if(!r.headers.get('content-type')?.includes('text/html'))bad.push('HTML content-type missing');
@@ -61,6 +62,8 @@ export async function verifyLive({publicDir,reportPath,request=fetch,attempts=5,
  }
  for(const origin of origins){
   const jobs=m.assets.filter(a=>a.path!=='_headers'&&a.path!=='404.html').map(a=>({a,route:a.path==='index.html'?'/':[...companyFiles,'empresa.html','comercios.html','repartidores.html','prime.html','contacto.html','confianza.html','noticias.html','talento.html','en.html','registro-comercios.html','incorporacion-comercios.html','registro-repartidores.html','incorporacion-repartidores.html','capacitacion-repartidores.html','aplicaciones.html','aplicaciones-clientes.html','aplicaciones-comercios.html','aplicaciones-repartidores.html'].includes(a.path)?'/'+a.path.replace(/\.html$/,''):'/'+a.path,html:[...companyFiles,'index.html','empresa.html','comercios.html','repartidores.html','prime.html','contacto.html','confianza.html','noticias.html','talento.html','en.html','registro-comercios.html','incorporacion-comercios.html','registro-repartidores.html','incorporacion-repartidores.html','capacitacion-repartidores.html','aplicaciones.html','aplicaciones-clientes.html','aplicaciones-comercios.html','aplicaciones-repartidores.html'].includes(a.path)}));
+  // The existing Cloudflare rewrite applies only to the apex homepage.
+  if(origin==='https://desset.lat')jobs.find(j=>j.route==='/').a=m.assets.find(a=>a.path==='aplicaciones-clientes.html');
   // Validate actual stylesheet URL as used by browsers, not just the bare filename.
   const rev=readFileSync(join(publicDir,'index.html'),'utf8').match(/href="\.\/styles\.css\?v=([a-f0-9]{40})"/)?.[1];
   if(!rev)throw Error('NO-GO: missing CSS revision');
@@ -83,7 +86,7 @@ export async function verifyLive({publicDir,reportPath,request=fetch,attempts=5,
   await probe(origin,'/__desset_prime_missing_path__',m.assets.find(a=>a.path==='404.html'),404);
  }
  if(failures.length)throw Error('PUBLIC LIVE FAIL '+JSON.stringify(failures));
- log('PUBLIC LIVE SMOKE PASS: both domains, exact package bytes, company routes, versioned CSS and 404');
+ log('PUBLIC LIVE SMOKE PASS: all three domains, exact package bytes, company routes, versioned CSS and 404');
  return {result:'PASS',origins,failures};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
