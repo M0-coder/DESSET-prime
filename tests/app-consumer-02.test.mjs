@@ -8,7 +8,7 @@ for(const dir of ["","dist/"])test("APP-CONSUMER-02 approved compact entry, no f
  assertClosedAppPage(h,"aplicaciones-clientes");
  assert.match(h,/Tu ciudad, en una aplicación\./);
  assert.equal((h.match(/<button[^>]* disabled>/g)||[]).length,3);
- for(const label of ["Desktop","App Store","Google Play","Accesos previstos, todavía no operativos.","Compra, pide a domicilio, viaja y reserva."])assert.ok(h.includes(label),label);
+ for(const label of ["Desktop","App Store","Google Play","Compra, pide a domicilio, viaja y reserva."])assert.ok(h.includes(label),label);
  assert.equal((h.match(/class="consumer-category"/g)||[]).length,4);
  const categories=[...h.matchAll(/<div class="consumer-category">[\s\S]*?<span>([^<]+)<\/span><\/div>/g)].map(m=>m[1]);
  assert.deepEqual(categories,["Comercios","Marketplace","Viajes","Alojamientos"]);
@@ -21,6 +21,11 @@ for(const dir of ["","dist/"])test("APP-CONSUMER-02 approved compact entry, no f
  assert.doesNotMatch(h,/data-app-platform=|<form\b|<iframe\b|<video\b|consumer-hero-media|href="https?:/);
  assert.ok(h.includes('href="./confianza.html#privacidad"'));
  assert.ok(h.includes('href="./confianza.html#seguridad"'));
- assert.ok(h.includes('data-app-coverage>No confirmada.'));
+ assert.doesNotMatch(h,/consumer-brand|consumer-access-note|consumer-coverage|href="#cobertura"|data-app-country|data-app-activation|data-app-coverage|Previsto en|Accesos previstos/);
+ assert.match(h,/<body class="desset-consumer desset-consumer-home">/);
+ for(const name of ["App Store","Google Play"])assert.ok(h.includes('<button type="button" disabled><strong>'+name+'</strong></button>'));
+ const css=read(dir+"styles-applications.css");
+ assert.ok(css.includes("body.desset-consumer-home .consumer-header{justify-content:flex-end;border-bottom:0}"));
+ assert.ok(css.includes("body.desset-consumer-home .consumer-footer{background:#fff}"));
  for(const name of ["index","aplicaciones","aplicaciones-repartidores","prime"])assert.ok(!read(dir+name+".html").includes("consumer-compact"));
 });

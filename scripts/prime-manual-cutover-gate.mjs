@@ -140,7 +140,7 @@ export function validateCloudflareSnapshot({projectResponse,domainsResponse,prev
  req(deployment?.uses_functions===false,'Unexpected Pages Functions in deployment');
  req(deployment?.deployment_trigger?.type==='ad_hoc','Unexpected deployment origin');
  req(deployment?.deployment_trigger?.metadata?.commit_dirty===false,'Production commit marked dirty');
- for(const host of ['desset.lat','www.desset.lat'])req(Array.isArray(d)&&d.some(x=>x.name===host&&x.status==='active'),'Inactive or unknown domain: '+host);
+ for(const host of ['desset.lat','www.desset.lat','corporate.desset.lat'])req(Array.isArray(d)&&d.some(x=>x.name===host&&x.status==='active'),'Inactive or unknown domain: '+host);
  return {result:fail.length?'NO-GO':'READY-FOR-MANUAL-DEPLOY',failures:fail,previous_deployment_id:previousId};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
