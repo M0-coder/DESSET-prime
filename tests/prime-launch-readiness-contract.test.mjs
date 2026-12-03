@@ -31,7 +31,12 @@ test('manual production job requires approved owner-declared channels and the MI
 });
 test('pull request stage never publishes or receives Cloudflare credentials',()=>{
  assert.doesNotMatch(offline,/secrets\\./);
- assert.doesNotMatch(offline,/pages deploy|CLOUDFLARE_API_TOKEN/);
+ // Permit only the exact read-only CLI help probe; never a deployment command.
+ const help='          "$RUNNER_TEMP/prime-wrangler/node_modules/.bin/wrangler" pages deploy --help >/dev/null';
+ const lines=offline.split('\n');
+ assert.equal(lines.filter(line=>line===help).length,1,'One exact help probe only');
+ const withoutHelp=lines.filter(line=>line!==help).join('\n');
+ assert.doesNotMatch(withoutHelp,/pages\s+deploy|CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID|secrets\./);
  assert.match(yml,/if: github.event_name == 'pull_request'/);
  assert.match(yml,/github.event_name == 'workflow_dispatch'/);
  const dollar=String.fromCharCode(36);

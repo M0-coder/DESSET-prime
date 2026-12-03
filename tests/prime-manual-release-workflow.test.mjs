@@ -55,7 +55,15 @@ test('environment approval and secrets apply ONLY to manual job',()=>{
  assert.match(job,/environment:\n      name: desset-prime-production/);
  assert.match(job,/CLOUDFLARE_API_TOKEN: \$\{\{ secrets.CLOUDFLARE_API_TOKEN \}\}/);
  const offline=doc.split('  verify-pull-request:')[1].split('  publish-only-after-independent-authorization:')[0];
- assert.doesNotMatch(offline,/secrets\.|pages deploy|wrangler/);
+ const tool=offline.match(/      - name: Prepare and audit exact Wrangler version without credentials\n[\s\S]*?(?=      - name:)/)?.[0];
+ assert.ok(tool,"Missing offline deployment-tool supply-chain gate");
+ assert.ok(job.includes(tool),"PR and production must exercise the exact same install, audit and help commands");
+ assert.match(tool,/npm install --prefix "\$RUNNER_TEMP\/prime-wrangler" --save-exact --ignore-scripts --no-audit --no-fund wrangler@4\.171\.0/);
+ assert.match(tool,/npm audit --prefix "\$RUNNER_TEMP\/prime-wrangler" --audit-level=high/);
+ assert.match(tool,/"\$RUNNER_TEMP\/prime-wrangler\/node_modules\/\.bin\/wrangler" pages deploy --help >\/dev\/null/);
+ assert.equal((tool.match(/pages deploy/g)||[]).length,1,"Only help, never a PR deployment");
+ assert.doesNotMatch(offline,/secrets\.|CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID/);
+ assert.doesNotMatch(offline.replace(tool,""),/pages deploy|wrangler/);
 });
 test('live Cloudflare state checked twice before the one real Pages mutation',()=>{
  assert.match(job,/prime-manual-cutover-gate.mjs request/);
