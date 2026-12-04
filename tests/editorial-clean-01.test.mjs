@@ -8,7 +8,7 @@ const approved={
   "aplicaciones-clientes.html": "341be0494e20db8c4a99fc47f0d696ecbca45736",
   "aplicaciones-comercios.html": "86680fa93cc5af79afb5a20af39282ddf7311705",
   "aplicaciones-repartidores.html": "c6899ff1771948abb63e14a768c61b8e87cc7918",
-  "aplicaciones.html": "503e361d1d4ce0ec240d43324b7183008b6c3a60",
+  "aplicaciones.html": "80d0730674f360a25752d65d7639e76c2eb30f6c",
   "capacitacion-repartidores.html": "c1b536785ed0b7303f76e40f05eb95d7e081c872",
   "confianza.html": "9c3947d3df2da1c66505fc5841d43d99b8ca0a8f",
   "historia.html": "47f0a2bf36e47c9a9cea1d98d0ea446c0812eeae",

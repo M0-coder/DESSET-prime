@@ -76,12 +76,12 @@ body.desset-consumer{margin:0;background:#fff;color:#000000;min-height:100svh;di
 .desset-consumer .consumer-footer p{text-align:center;margin:0;padding:0 0 8px;color:#555;font-size:11px;line-height:1.4}
 
 
-/* APP-LAUNCHER-COMPACT-02: two equal tiles, approved seller and institutional mark. */
+/* APP-LAUNCHER-COMPACT-02: two equal tiles, approved seller and original DESSET app wordmark. */
 .apps-page:has(>.apps-launcher){width:100%;overflow:hidden;background:#fff}
 .apps-page .apps-launcher{--tile:112px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,var(--tile));align-items:center;justify-content:center;gap:16px;width:max-content;max-width:calc(100% - 32px);margin:calc(var(--tile)*-.5) auto 0;padding:0;box-sizing:border-box}
 .apps-page .apps-launcher>a{display:grid;place-items:center;width:var(--tile);height:var(--tile);border-radius:21%;overflow:hidden;text-decoration:none;box-sizing:border-box;transition:transform .16s ease,box-shadow .16s ease;box-shadow:0 5px 16px #00000012;border:1px solid #e0e0e0;cursor:pointer;color:#6741C9;background:#fff}
 .apps-page .apps-launcher .seller-mark{display:block;width:82%;height:auto;color:#6741C9}
-.apps-page .apps-launcher .apps-icon-official img{display:block;width:78%;height:78%;object-fit:contain}
+.apps-page .apps-launcher .apps-icon-official img{display:block;width:100%;height:100%;object-fit:contain}
 .apps-page .apps-launcher>a:focus-visible{outline:3px solid #FFC62F;outline-offset:5px}
 .apps-page .apps-launcher>a:hover{transform:translateY(-5px);box-shadow:0 14px 32px #0003}
 .apps-page .apps-launcher+.apps-safety{margin:48px auto 0;width:min(calc(100% - 40px),860px);padding:22px 0 44px;border-top:1px solid #ddd;color:#444;font:400 14px/1.65 var(--ds-type-body)}
