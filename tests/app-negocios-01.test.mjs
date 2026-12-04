@@ -26,7 +26,8 @@ for(const dir of ["","dist/"])test("APP-NEGOCIOS-01 5eller Prueba 35 identity, f
  assert.equal(createHash("sha256").update(svg).digest("hex"),"2c8def4089ff6251bf5ff1de9b514881a5a135b250d4a34f038cd56b1baca67f");
  assert.equal(svg,read(dir+"assets/desset-app-icon.svg").replace('fill="#FF3328"','fill="#FFC62F"'));
  const directory=read(dir+"aplicaciones.html");
- assert.match(directory,/<a class="apps-icon apps-icon-business apps-icon-negocios" href="\.\/aplicaciones-comercios\.html" aria-label="DESSET Negocios" data-app-role="comercios"><img src="\.\/assets\/desset-negocios-app-icon\.svg"/);
+ const tile=directory.match(/<a class="apps-icon apps-icon-seller" href="\.\/aplicaciones-comercios\.html" aria-label="5eller" data-app-role="comercios">([\s\S]*?)<\/a>/)?.[1];
+ assert.ok(tile);const tileLogo=tile.match(/<svg class="seller-mark"[^>]*>[\s\S]*?<\/svg>/)?.[0];assert.equal(tileLogo,logo.replace('role="img" aria-label="5eller"','aria-hidden="true"'));
  const css=read(dir+"styles-applications.css");
  assert.ok(css.includes(".desset-merchant .apps-page.consumer-compact .consumer-accesses .consumer-web{background:#6741C9;color:#fff}"));
  assert.ok(css.includes(".desset-merchant .consumer-category svg{color:#6741C9}"));
