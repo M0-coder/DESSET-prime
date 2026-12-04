@@ -51,6 +51,6 @@ for(const dir of ["","dist/"])test("Role pages and directory remain static, acce
  if(name!=="aplicaciones"){if(["aplicaciones-clientes","aplicaciones-comercios"].includes(name))assert.doesNotMatch(html,/data-app-activation|data-app-coverage/);else{assert.match(html,/data-app-activation>No habilitada/);assert.match(html,/data-app-coverage>No confirmada/);}assert.match(html,/data-app-links hidden/);if(name==="aplicaciones-repartidores")assert.match(html,/data-app-platforms hidden/);else assert.equal((html.match(/<button[^>]* disabled>/g)||[]).length,3);}
  }
  const home=read(dir+"index.html");assert.ok(home.includes('href="./aplicaciones.html"'));
- const directory=read(dir+"aplicaciones.html");for(const name of appPages.slice(1))assert.ok(directory.includes('href="./'+name+'.html"'));
+ const directory=read(dir+"aplicaciones.html");for(const name of ["aplicaciones-comercios","aplicaciones-clientes"])assert.ok(directory.includes('href="./'+name+'.html"'));assert.doesNotMatch(directory,/href="\.\/aplicaciones-repartidores\.html"|data-app-role="repartidores"/);
  assertClosedDistribution(read(dir+"scripts/service-state.js"),config);
 });
