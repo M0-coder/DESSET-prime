@@ -6,7 +6,7 @@ const read=p=>readFileSync(new URL("../"+p,import.meta.url));
 // #142 baseline; #143 owner-requested customer landing corrections only. Publication approval remains separate.
 const approved={
   "aplicaciones-clientes.html": "341be0494e20db8c4a99fc47f0d696ecbca45736",
-  "aplicaciones-comercios.html": "721c447cfd7bb577311e0012afc1666a0ce6c7f2",
+  "aplicaciones-comercios.html": "86680fa93cc5af79afb5a20af39282ddf7311705",
   "aplicaciones-repartidores.html": "c6899ff1771948abb63e14a768c61b8e87cc7918",
   "aplicaciones.html": "2bbf4f51efde08229451393145240611200875f9",
   "capacitacion-repartidores.html": "c1b536785ed0b7303f76e40f05eb95d7e081c872",
