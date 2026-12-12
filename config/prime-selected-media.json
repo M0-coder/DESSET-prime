@@ -473,5 +473,33 @@
     "font_source": "https://github.com/oliverlalan/Doto",
     "independent_legal_verification": false,
     "release_authorized": false
+  },
+  "investor_card_media": {
+    "scope": "CORPORATE-IR-02; illustrative investor card only",
+    "source": "conversation-upload; matched by source filename and Pixabay asset identifier",
+    "source_filename": "204292-923909617.mp4",
+    "source_id": "204292",
+    "source_url": "https://pixabay.com/videos/stock-market-stock-exchange-trading-204292/",
+    "author": "Natures_Embrace",
+    "license": "Pixabay Content License",
+    "license_url": "https://pixabay.com/service/license-summary/",
+    "verification": "source-page-identified",
+    "independent_legal_verification": false,
+    "exclusive_ownership_claim": false,
+    "release_authorized": false,
+    "assets": [
+      {
+        "path": "assets/inversores-fondo.mp4",
+        "sha256": "ca127516ee1280eca3502b7b9512ebc79b294f66fec8896780296d8220bea1c5",
+        "bytes": 1419950,
+        "kind": "video"
+      },
+      {
+        "path": "assets/inversores-poster.webp",
+        "sha256": "3633dd7b52ea6d97fb2ac7af0ec1c50cec7e698dd26eb44906d5ecb19d724034",
+        "bytes": 41080,
+        "kind": "poster"
+      }
+    ]
   }
 }
