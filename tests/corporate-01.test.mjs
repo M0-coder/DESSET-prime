@@ -52,5 +52,5 @@ for(const dir of ["","dist/"])test("DELIVER ASSETS corporate strategy, six pilla
  let previous=-1;for(const [id,title] of ids){const token='<section id="'+id+'"';const pos=main.indexOf(token);assert.ok(pos>previous,id);assert.equal(main.split(token).length,2);assert.ok(main.slice(pos,main.indexOf("</section>",pos)).includes(">"+title+"</h2>"));previous=pos;}
  for(const id of ["inversores","inversores-documentos","inversores-contacto"])assert.equal(main.split('id="'+id+'"').length,2);
  assert.match(main,/una vez acreditada la constitución/);assert.match(main,/no a sociedades independientes constituidas ni a capacidades operativas acreditadas/);assert.match(main,/no se publican estados financieros ni indicadores de inversión/);assert.match(main,/no dispone de mecanismos de captación de fondos/);assert.match(main,/no constituye una oferta, recomendación ni garantía de rentabilidad/);
- assert.doesNotMatch(main,/<form\b|<iframe\b|<script\b/);assert.match(read(dir+"perfil-corporativo.html"),/href="\.\/inversores\.html#inversores"/);
+ assert.doesNotMatch(main,/<form\b|<iframe\b|<script\b/);assert.match(read(dir+"perfil-corporativo.html"),/<nav class="cp-directory"[\s\S]*?href="\.\/inversores\.html">Relaciones con inversores[\s\S]*?<\/nav>/);
 });
