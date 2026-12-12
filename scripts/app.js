@@ -51,7 +51,7 @@ if(typeof window!=="undefined"&&typeof document.querySelectorAll==="function"){
   document.addEventListener("visibilitychange",sync);
   reduced?.addEventListener?.("change",sync);
   if(typeof window.IntersectionObserver==="function"){
-   new window.IntersectionObserver(entries=>{visible=!!entries[0]?.isIntersecting;sync();},{threshold:.15}).observe(video);
+   new window.IntersectionObserver(entries=>{visible=!!entries[0]?.isIntersecting&&entries[0].intersectionRatio>=.15;sync();},{threshold:.15}).observe(video);
   }
  }
 }
