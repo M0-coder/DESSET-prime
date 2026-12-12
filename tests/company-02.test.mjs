@@ -34,11 +34,13 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
   assert.match(doc,/form-action 'none'/);assert.doesNotMatch(doc,/<(?:form|iframe|input|video)\b/i);
  }
  const profile=read(dir+"perfil-corporativo.html"),main=profile.match(/<main\b[^>]*>[\s\S]*?<\/main>/)[0];
- assert.deepEqual([...main.matchAll(/<section id="([^"]+)"/g)].map(x=>x[1]),["quienes-somos","informacion-corporativa","areas","informacion-empresa"]);
+ assert.deepEqual([...main.matchAll(/<section id="([^"]+)"/g)].map(x=>x[1]),["quienes-somos","areas","informacion-corporativa","informacion-empresa"]);
  assert.equal((main.match(/<tr>/g)||[]).length,8);
  assert.equal((main.match(/<th scope="row">/g)||[]).length,8);
- assert.match(main,/<th scope="row">Situación societaria<\/th><td>DELIVER ASSETS E\.I\.R\.L\.<\/td>/);
- assert.match(main,/<th scope="row">Identidades comerciales<\/th><td>DESSET y DESSET prime<\/td>/);
+ const identity=main.match(/<section id="quienes-somos"[\s\S]*?<\/section>/)[0];
+ assert.deepEqual([...identity.matchAll(/<p>([^<]+)<\/p>/g)].map(x=>x[1]),["DELIVER ASSETS es una empresa de comercio electrónico y logística cuyo modelo empresarial integra la actividad comercial y la cadena de distribución mediante tecnología.","Su actividad se estructura en dos negocios complementarios: DESSET, especializado en comercio electrónico, y DESSET prime, especializado en logística."]);
+ assert.deepEqual([...main.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)].map(x=>[x[1],x[2]]),[["Identidad corporativa","DELIVER ASSETS"],["Actividad empresarial","Comercio electrónico y logística"],["Identidades comerciales","DESSET y DESSET prime"],["Dirección","Fundador"],["Portal institucional","corporate.desset.lat"],["Dominio comercial","desset.lat"],["Denominación prevista","DELIVER ASSETS E.I.R.L."],["Forma jurídica prevista","Empresa Individual de Responsabilidad Limitada"]]);
+ assert.doesNotMatch(main,/País de origen|Situación societaria|Comercio electrónico, tecnología y logística/i);
  assert.doesNotMatch(main,/Movilidad urbana|Transporte nacional|Delivery de última milla|proyecto empresarial/i);
  const prime=main.match(/<article class="cp-business cp-business--prime">[\s\S]*?<\/article>/)[0];
  assert.deepEqual([...prime.matchAll(/<li><svg[\s\S]*?<\/svg><span>([^<]+)<\/span><\/li>/g)].map(x=>x[1]),["Paquetería","Distribución","Almacenamiento","Fulfillment","Logística internacional","Logística marítima y portuaria"]);
