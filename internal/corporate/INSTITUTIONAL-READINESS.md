@@ -18,3 +18,6 @@ Reference: https://corporate.demae-can.co.jp/ and https://corporate.demae-can.co
 
 ## VISUAL-HIERARCHY-01
 Owner requested an institutional investor section. Public access is now an informational section at empresa.html#inversores, with business strategy, document readiness, and official contact links; no fundraising, subscriptions, unverified corporate status, share data or financial promises. A standalone investor portal and approved financial materials remain later dependencies. Homepage information order follows the official Japanese reference, with original sections preserved byte-for-byte and the ecosystem moved as a whole. No palette, media, 3D, operational code, configuration or deployment changes. Original CSS budget and CI thresholds remain unchanged.
+
+## CORPORATE-IR-01 — independent investor navigation
+Owner requested independent access to Inversores and Estrategia corporativa. The homepage and shared navigation point directly to inversores.html; Empresa retains six company cards, with no investor content card. The investor page retains its existing informational scope and financial safeguards. No announcement or fundraising authorization. The 2030 Delaware roadmap is a separate future editorial change requiring explicit review and clear distinction between plans and achieved milestones.

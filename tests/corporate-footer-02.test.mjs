@@ -7,7 +7,7 @@ test('corporate summary is the last main section with the three approved cards',
   const match=html.match(/<section class="institutional-home corporate-summary"[^>]*>([\s\S]*?)<\/section>\s*<\/main>\s*<footer class="site-footer home-footer-dark">/);
   assert.ok(match);
   assert.deepEqual([...match[1].matchAll(/<h3>([^<]+)<\/h3>/g)].map(m=>m[1]),['Empresa','Inversores','Noticias']);
-  assert.deepEqual([...match[1].matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['./empresa.html','./empresa.html#inversores','./noticias.html']);
+  assert.deepEqual([...match[1].matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['./empresa.html','./inversores.html','./noticias.html']);
   assert.equal((html.match(/id="noticias-destacadas"/g)||[]).length,1);
   assert.match(html,/name="robots" content="noindex,nofollow"/);
 });
