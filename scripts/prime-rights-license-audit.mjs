@@ -98,9 +98,15 @@ export function checkAssetRightsAndLicenses({
  const negociosIcon=selected.negocios_app_icon;
  requireSafe(negociosIcon?.path==='assets/desset-negocios-app-icon.svg'&&negociosIcon.sha256==='2c8def4089ff6251bf5ff1de9b514881a5a135b250d4a34f038cd56b1baca67f'&&negociosIcon.bytes===22423&&negociosIcon.claim==='owner-approved-design'&&negociosIcon.source==='conversation-upload'&&negociosIcon.font_license===appIcon.font_license&&negociosIcon.font_source===appIcon.font_source&&negociosIcon.independent_legal_verification===false&&negociosIcon.release_authorized===false&&!expected.has(negociosIcon.path),'invalid approved Negocios app icon registry');
  expected.set(negociosIcon.path,negociosIcon.sha256);
+ const company=JSON.parse(readFileSync(join(root,'config/company-directory-media.json'),'utf8'));
+ const companyByPath=new Map();
+ requireSafe(company.schema==='desset-company-directory-media-v1'&&company.release_authorized===false&&company.exclusive_ownership_claim===false&&company.independent_legal_verification===false&&Array.isArray(company.assets)&&company.assets.length===6,'invalid company directory media registry');
+ const companyPins={"assets/empresa-direccion.webp":["1f11ae4c1caab47104bc5479233e1d5b2801016406bd205412446cf235641059",100878,"generated-2026-12-12-direccion","ChatGPT","conversation-upload"],"assets/empresa-perfil.webp":["a7f36389372f38e8affeba1cc4e529ab77122871d982abd3e48f241dd9ef9cf5",192224,"4991094","barbaracascao","https://pixabay.com/photos/city-window-architecture-urban-4991094/"],"assets/empresa-mision.webp":["0f07eb4651826eca2188f289d738eaf0b73f1a5c91719a0634f5eebf60a8d4f2",160230,"1807486","sasint","https://pixabay.com/photos/airplane-buildings-perspective-1807486/"],"assets/empresa-principios.webp":["d0d78847257ef0c1820c6f9914c2ea970e91099677cf88f4cb1fa11d2a0b3ea5",48530,"1382947","xusenru","https://pixabay.com/photos/girl-woman-street-glamour-portrait-1382947/"],"assets/empresa-gobierno.webp":["011f175f083388ed1fb1826ecd58087ace5c70f04105849e1e474c937aef3c81",94926,"generated-2026-12-12-gobierno","ChatGPT","conversation-upload"],"assets/empresa-historia.webp":["0b1ca06a2c61610c30a56e48a30e5bb249fbd97d292845e4e4d8cdd468c32ec2",58758,"7231312","jacek_osinski","https://pixabay.com/es/photos/escalera-edificio-ventana-7231312/"]};
+ for(const a of company.assets){const pin=companyPins[a.path];requireSafe(pin&&!expected.has(a.path)&&a.sha256===pin[0]&&a.bytes===pin[1]&&a.source_id===pin[2]&&a.author===pin[3]&&a.source===pin[4]&&a.width===1280&&a.height===720&&a.illustrative_only===true&&((a.claim==='third-party'&&a.author!=='ChatGPT'&&a.license==='Pixabay Content License'&&a.license_url==='https://pixabay.com/service/license-summary/'&&a.verification==='individual-source-verified')||(a.claim==='ai-generated-owner-selected'&&a.author==='ChatGPT'&&a.license==='AI-generated; ownership not independently verified'&&a.license_url===null&&a.verification==='owner-selected')),'invalid or changed company directory rights record '+a.path);expected.set(a.path,a.sha256);companyByPath.set(a.path,a);}
+ requireSafe(companyByPath.size===6,'missing company directory media');
  const sources=source.files.filter(f=>isMedia(f.path));
  requireSafe(sources.length===expected.size,'unexpected original-media inventory');
- const verified=[],selectedVerified=[],primePageVerified=[];
+ const verified=[],selectedVerified=[],primePageVerified=[],companyVerified=[];
  for(const entry of sources){
   requireSafe(expected.get(entry.path)===entry.sha256,'unreviewed image or 3D hash: '+entry.path);
   const path=join(dist,entry.path),stat=lstatSync(path);
@@ -114,7 +120,8 @@ export function checkAssetRightsAndLicenses({
    requireSafe(p.bytes===bytes.length&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP','invalid Prime page WebP '+entry.path);
    primePageVerified.push({...p});
   }
-  else if(entry.path===talent.path){requireSafe(bytes.length===talent.bytes&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP','invalid talent WebP');}
+  else if(companyByPath.has(entry.path)){const c=companyByPath.get(entry.path);requireSafe(bytes.length===c.bytes&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP','invalid company WebP '+entry.path);companyVerified.push({...c});}
+   else if(entry.path===talent.path){requireSafe(bytes.length===talent.bytes&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP','invalid talent WebP');}
   else if(entry.path===homeTalent.path){requireSafe(bytes.length===homeTalent.bytes&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP','invalid home talent WebP');}
   else if(entry.path===merchant.path){requireSafe(bytes.length===merchant.bytes&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP','invalid merchant hero WebP');}
   else if(serviceByPath.has(entry.path)){const v=serviceByPath.get(entry.path);requireSafe(bytes.length===v.bytes&&(v.kind==="video"?bytes.toString("ascii",4,8)==="ftyp":v.kind==="poster"&&bytes.toString("ascii",0,4)==="RIFF"&&bytes.toString("ascii",8,12)==="WEBP"),"invalid service media "+entry.path);}
@@ -123,7 +130,7 @@ export function checkAssetRightsAndLicenses({
   else if(entry.path===negociosIcon.path){requireSafe(bytes.length===negociosIcon.bytes,'invalid Negocios app icon length');}
   else verified.push({path:entry.path,bytes:entry.bytes,sha256:entry.sha256,claim:'owner-declared'});
  }
- requireSafe(archived.length===2&&verified.length===12&&verified.every(x=>expected.has(x.path))&&selectedVerified.length===4&&primePageVerified.length===6,'incomplete ownership or selected media registry');
+ requireSafe(archived.length===2&&verified.length===12&&verified.every(x=>expected.has(x.path))&&selectedVerified.length===4&&primePageVerified.length===6&&companyVerified.length===6,'incomplete ownership or selected media registry');
  // SPDX/license metadata is derived from the reproducible npm lock, not from the owner assertion.
  requireSafe(lock.lockfileVersion===3&&pkg.dependencies?.three==='0.187.0'&&
    pkg.devDependencies?.esbuild==='0.28.2','unreviewed package versions');
@@ -158,7 +165,8 @@ export function checkAssetRightsAndLicenses({
   rider_hero_media:{...rider,individual_source_verified:false},rider_hero_media_review:reviewRiderHeroPhoto(selected),
    home_talent_media:{...homeTalent,individual_source_verified:false},home_talent_media_review:reviewHomeTalentPhoto(selected),
   talent_media:{...talent,individual_source_verified:talent.verification==='individual-source-verified'},talent_media_review:reviewTalentPhoto(selected),
-  prime_page_media_checked:primePageVerified.length,prime_page_media:primePageVerified,
+  company_directory_media_checked:companyVerified.length,company_directory_media:companyVerified,
+   prime_page_media_checked:primePageVerified.length,prime_page_media:primePageVerified,
   selected_media_checked:selectedVerified.length,selected_media:selectedVerified,individual_license_review_complete:selected.individual_license_review_complete===true&&selectedVerified.filter(a=>a.claim==='third-party').every(a=>a.verification==='individual-source-verified'),
   selected_media_review:reviewSelectedMedia(selected),selected_media_owner_attestation:selected.owner_attestation??null,
   third_party_packages:packages.sort((a,b)=>a.name.localeCompare(b.name)),
