@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {randomBytes} from "node:crypto";
 import {execFileSync} from "node:child_process";
 import {request} from "node:https";
+import {checkServerIdentity} from "node:tls";
 import {openPersistentInvestorLab} from "../internal/investor-intake-lab/lab.mjs";
 import {startInvestorIngressLab} from "../internal/investor-ingress-lab/server.mjs";
 import {createSyntheticNotificationSink,runSyntheticNotificationOnce} from "../internal/investor-ingress-lab/notifications.mjs";
@@ -28,7 +29,7 @@ async function fixture(t,limit=12){
  const send=({payload=body(),key="synthetic-request-0001",method="POST",path=server.path,headers={},raw}={})=>new Promise((resolve,reject)=>{
   const data=raw??Buffer.from(JSON.stringify(payload));
   const url=new URL(server.origin);
-  const req=request({hostname:url.hostname,port:url.port,path,method,ca:tls.cert,rejectUnauthorized:true,agent:false,headers:{Origin:server.origin,Authorization:"Bearer "+ingress.toString("hex"),"Content-Type":"application/json","Content-Length":data.length,"Idempotency-Key":key,...headers}},res=>{
+  const req=request({hostname:url.hostname,port:url.port,path,method,ca:tls.cert,rejectUnauthorized:true,servername:"",checkServerIdentity:(_name,cert)=>checkServerIdentity(url.hostname,cert),agent:false,headers:{Origin:server.origin,Authorization:"Bearer "+ingress.toString("hex"),"Content-Type":"application/json","Content-Length":data.length,"Idempotency-Key":key,...headers}},res=>{
    const chunks=[];res.on("data",c=>chunks.push(c));res.on("end",()=>{try{resolve({status:res.statusCode,headers:res.headers,body:JSON.parse(Buffer.concat(chunks).toString())});}catch(e){reject(e);}});res.on("error",reject);
   });req.setTimeout(6000,()=>req.destroy(Error("CLIENT_TIMEOUT")));req.on("error",reject);req.end(data);
  });
@@ -81,7 +82,7 @@ test("IRI-03 end-to-end opaque notification and lost acknowledgement recovery",a
  assert.equal(once().state,"PENDING");assert.equal(once(),null);f.advance(30000);
  assert.equal(once().state,"SENT");assert.equal(once(),null);
  assert.deepEqual(sink.receipts(),[{inquiryId:a.body.id,idempotencyKey:"iri-notify:"+a.body.id}]);
- assert.deepEqual(f.lab.notificationState(f.worker,a.body.id),{state:"SENT",attempts:2});
+ assert.deepEqual({...f.lab.notificationState(f.worker,a.body.id)},{state:"SENT",attempts:2});
 });
 test("IRI-03 terminal rejection and notification role separation",async t=>{
  const f=await fixture(t),a=await f.send(),sink=createSyntheticNotificationSink({synthetic:true,outcomes:["REJECT","REJECT","REJECT"]});
