@@ -65,9 +65,9 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
  assert.deepEqual([...directory.matchAll(/href="([^"]+)"/g)].map(x=>x[1]),["./mensaje-direccion.html","./mision-vision-valores.html","./principios.html","./gobierno-corporativo.html","./historia.html","./inversores.html","./confianza.html"]);
  assert.doesNotMatch(main,/<(?:img|video|figure|form|input)\b/);
  const investor=read(dir+"inversores.html"),governance=read(dir+"gobierno-corporativo.html");
- assert.ok(investor.includes("<h3>DESSET</h3><p>Plataforma de comercio electrónico que integra diferentes mercados en un único ecosistema digital, facilitando la relación entre la oferta y la demanda. La ejecución de las entregas corresponde a DESSET prime."));
- assert.ok(investor.includes("El modelo previsto combina ingresos derivados del comercio electrónico y la prestación de servicios logísticos."));
- assert.ok(investor.includes("<h3>DESSET prime</h3><p>DESSET prime es una plataforma logística orientada al movimiento, custodia y distribución de bienes. Su modelo contempla el desarrollo de una infraestructura logística integral destinada a atender las necesidades de DESSET, así como las de personas, empresas y otros mercados.</p>"));
+ assert.match(investor,/<h2 id="inversores-title">Invierta en nuestro futuro<\/h2>/);
+ assert.deepEqual([...investor.matchAll(/<summary>([^<]+)<\/summary>/g)].map(x=>x[1]),["Consultas de inversión","Información para inversores"]);
+ assert.match(investor,/href="\.\/contacto\.html#inversion"/);
  assert.match(investor,/no dispone de mecanismos de captación de fondos ni de suscripción de inversiones/);
  assert.match(governance,/La estructura jurídica y las responsabilidades formales se comunicarán cuando exista documentación acreditada/);
  assert.doesNotMatch(read(dir+"index.html"),/styles-company\.css/);

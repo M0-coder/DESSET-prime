@@ -7,7 +7,7 @@ const read=p=>readFileSync(new URL("../"+p,import.meta.url));
 // #142 baseline; #143 owner-requested customer landing corrections only. Publication approval remains separate.
 // DESSET editorial correction: preserve exact approved blobs outside the two editorial pages.
 const approved={
-  "inversores.html": "c20b643e37c1ce5b0921e11a80d4efadd7c78740",
+  "inversores.html": "79606e40ad20ea0adb5d37b1e997e27d4bd4caef",
   "aplicaciones-clientes.html": "341be0494e20db8c4a99fc47f0d696ecbca45736",
   "aplicaciones-comercios.html": "86680fa93cc5af79afb5a20af39282ddf7311705",
   "aplicaciones-repartidores.html": "c6899ff1771948abb63e14a768c61b8e87cc7918",

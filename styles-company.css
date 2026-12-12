@@ -55,3 +55,6 @@
 .company-detail .co-profile .cp-directory a span{color:var(--blue);font-size:24px;flex:none}
 .company-detail .co-profile .cp-business a:hover,.company-detail .co-profile .cp-directory a:hover{color:var(--blue);text-decoration:underline}
 @media(max-width:700px){.company-detail .co-profile .cp-facts{font-size:14px}.company-detail .co-profile .cp-facts th,.company-detail .co-profile .cp-facts td{padding:14px 10px}.company-detail .co-profile .cp-businesses{grid-template-columns:1fr;gap:0}.company-detail .co-profile .cp-business+.cp-business{border-top:1px solid #d8dce2;padding-top:24px}}
+
+/* IR-03: only investor disclosures. */
+.co-ir details{border-bottom:1px solid #d8dce2;padding:8px 0;scroll-margin-top:120px}.co-ir summary{cursor:pointer;min-height:44px;display:list-item;font-weight:700;line-height:44px}.co-ir summary:focus-visible{outline:3px solid var(--blue)}
