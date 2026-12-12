@@ -693,8 +693,8 @@ try{
    await js('window.scrollTo({top:0,behavior:"instant"})');
    await js('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
    await capture((root?"dist-":"source-")+"company-"+w+"px.png",true);
-   const hub=await js(`(()=>{const g=document.querySelector(".co-directory"),cards=[...g.querySelectorAll(".co-card")];return {links:cards.map(c=>c.querySelector("a").getAttribute("href")),columns:getComputedStyle(g).gridTemplateColumns.trim().split(/\\s+/).length,fit:cards.every(c=>c.scrollWidth<=c.clientWidth+2&&c.getBoundingClientRect().width>0)}})()`);
-   if(hub.links.join("|")!==companyDirectoryRoutes.map(x=>"./"+x+".html").join("|")||hub.columns!==(w<=700?1:2)||!hub.fit)report.failures.push("COMPANY-02 directory "+root+w+": "+JSON.stringify(hub));
+   const hub=await js(`(()=>{const g=document.querySelector(".co-directory"),cards=[...g.querySelectorAll(".co-card")];return {links:cards.map(c=>c.querySelector("a").getAttribute("href")),columns:getComputedStyle(g).gridTemplateColumns.trim().split(/\\s+/).length,fit:cards.every(c=>c.scrollWidth<=c.clientWidth+2&&c.getBoundingClientRect().width>0),simple:cards.every(c=>c.querySelectorAll("a").length===1&&!c.querySelector("p,.co-sublinks")),investors:g.querySelector(".co-investors")?.getAttribute("href"),notice:!!document.querySelector(".co-notice"),ratio:cards.every(c=>{const r=c.querySelector(".co-art").getBoundingClientRect();return Math.abs(r.width/r.height-16/9)<.03})}})()`);
+   if(hub.links.join("|")!==companyDirectoryRoutes.map(x=>"./"+x+".html").join("|")||hub.columns!==(w<=700?1:2)||!hub.fit||!hub.simple||hub.investors!=="./inversores.html"||hub.notice||!hub.ratio)report.failures.push("COMPANY-02 directory "+root+w+": "+JSON.stringify(hub));
    for(const page of companyRoutes){
     await call("Page.navigate",{url:pathToFileURL(resolve(root+page+".html")).href});
     await until(async()=>await js("document.readyState==='complete' && !!document.querySelector('.company-detail')"),"company detail render");
@@ -717,8 +717,8 @@ try{
    if(message.title!=="Crecer con criterio. Construir para permanecer."||message.paragraphs!==8||message.signature!=="Fundador DELIVER ASSETS"||!message.fit||!message.visible)report.failures.push("MESSAGE-01 "+root+w+": "+JSON.stringify(message));
    await call("Page.navigate",{url:pathToFileURL(resolve(root+"historia.html")).href});
    await until(async()=>await js("document.readyState==='complete' && !!document.querySelector('#historia')"),"history detail");
-   const history=await js(`(()=>{const e=document.querySelector("#historia"),items=[...e.querySelectorAll(".history-timeline li")];return {year:e.querySelector(".history-year").textContent,items:items.map(n=>n.querySelector("h4").textContent),fit:items.every(n=>n.getBoundingClientRect().left>=0&&n.getBoundingClientRect().right<=document.documentElement.clientWidth+2),ordered:items.every((n,i)=>!i||n.getBoundingClientRect().top>=items[i-1].getBoundingClientRect().bottom-1)}})()`);
-   if(history.year!=="2026"||history.items.join("|")!=="Identidad institucional|DESSET prime|Infraestructura corporativa"||!history.fit||!history.ordered)report.failures.push("HISTORY-01 "+root+w+": "+JSON.stringify(history));
+   const history=await js(`(()=>{const e=document.querySelector("#historia"),items=[...e.querySelectorAll(".history-timeline li")];return {year:e.querySelector(".history-year").textContent,items:items.map(n=>n.querySelector("h3").textContent),fit:items.every(n=>n.getBoundingClientRect().left>=0&&n.getBoundingClientRect().right<=document.documentElement.clientWidth+2),ordered:items.every((n,i)=>!i||n.getBoundingClientRect().top>=items[i-1].getBoundingClientRect().bottom-1)}})()`);
+   if(history.year!=="2026"||history.items.join("|")!=="Origen empresarial|Desarrollo tecnológico|Identidad corporativa"||!history.fit||!history.ordered)report.failures.push("HISTORY-01 "+root+w+": "+JSON.stringify(history));
    await js('document.querySelector("#historia").scrollIntoView({block:"start",behavior:"instant"})');
    await capture((root?"dist-":"source-")+"historia-cronologia-"+w+"px.png",false);
    await js('document.querySelector(".site-footer").scrollIntoView({block:"end",behavior:"instant"})');

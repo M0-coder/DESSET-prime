@@ -15,8 +15,8 @@ const strict=(ok,msg)=>{if(!ok)reject(msg)};
 export function inspectInstitutionalChannels({html,serviceState,companyHtml=readFileSync(join(repositoryRoot,'empresa.html'),'utf8'),attestation=defaultAttestation}){
  strict(typeof html==='string'&&html.includes('<html lang="es">'),'Prime Spanish HTML missing');
  strict(html.includes('id="contacto"')&&html.includes('aria-labelledby="contact-title"'),'institutional contact missing');
- strict(typeof companyHtml==='string'&&companyHtml.includes('Este sitio no procesa pedidos ni pagos.')&&
-  html.includes('href="./empresa.html#informacion-corporativa"'),'accessible company no-commerce disclosure missing');
+ strict(typeof companyHtml==='string'&&companyHtml.includes("form-action 'none'")&&companyHtml.includes('id="informacion-corporativa"')&&
+  html.includes('href="./empresa.html#informacion-corporativa"'),'company CSP or accessible corporate information missing');
  strict(!/<form\b|<iframe\b|\b(?:checkout|payment|submit-order)\b/i.test(companyHtml),'unapproved transactional company UI');
  try{assertClosedDistribution(serviceState);}catch{reject('published app claim not authorized');}
  strict(!/<form\b/i.test(html)&&!/\b(?:checkout|payment|submit-order)\b/i.test(html),'unapproved transactional UI');
