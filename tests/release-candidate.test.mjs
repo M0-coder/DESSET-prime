@@ -52,7 +52,7 @@ test("V4.3: hero CTA reaches the unique primary contact path and is accessible",
  assert.equal((html.match(/data-channel-review="owner-attested" data-channel-basis="owner-attested"/g)||[]).length,5,
    "Five DESSET accounts require exact owner attestation; platform admin access remains untested");
  assert.doesNotMatch(html,/<a\b[^>]+href="(?:mailto:|tel:|https:\/\/wa\.me\/)/i);
- assert.match(readFileSync(new URL("../empresa.html",import.meta.url),"utf8"),/Este sitio no procesa pedidos ni pagos\./);
+ assert.doesNotMatch(readFileSync(new URL("../empresa.html",import.meta.url),"utf8"),/<form\b|<iframe\b|\b(?:checkout|payment|submit-order)\b/i);
 });
 
 test("V4.3: static assets bounded and CSS has no unclosed blocks/comments",()=>{
