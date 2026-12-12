@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 import {companyFiles,companyRoutes,companyTitles,companyCss,companyDirectoryRoutes} from "../scripts/company-routes.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const anchors={"mensaje-direccion":"mensaje-direccion","quienes-somos":"perfil-corporativo","areas":"perfil-corporativo","informacion-corporativa":"perfil-corporativo","proposito":"mision-vision-valores","mision-vision":"mision-vision-valores","valores":"mision-vision-valores","principios-actuacion":"principios","gobierno-responsabilidad":"gobierno-corporativo","historia":"historia","inversores":"inversores","inversores-negocio":"inversores","inversores-documentos":"inversores","inversores-contacto":"inversores"};
@@ -10,9 +11,14 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
  const routes=[...hub.matchAll(/<section id="[^"]+" class="co-card">[\s\S]*?<a href="\.\/([a-z-]+\.html)">/g)].map(x=>x[1]);
  assert.deepEqual(routes,companyDirectoryRoutes.map(name=>name+".html"));
  const photos=[...hub.matchAll(/<span class="co-art co-photo"[^>]*><img src="\.\/([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(photos,["assets/desset-hero-entrega-dos-espejos.webp","assets/scene-choose.webp","assets/scene-prepare.webp"]);assert.equal((hub.match(/loading="eager" decoding="sync"/g)||[]).length,3,"Corporate directory photos must load and decode without deferred offscreen capture");
- const originals=JSON.parse(read("config/prime-original-assets.json")).assets;
- for(const path of photos)assert.ok(originals.some(a=>a.path===path&&a.claim==="owner-declared"));
+ assert.deepEqual(photos,["assets/empresa-direccion.webp","assets/empresa-perfil.webp","assets/empresa-mision.webp","assets/empresa-principios.webp","assets/empresa-gobierno.webp","assets/empresa-historia.webp"]);
+ assert.equal((hub.match(/loading="eager" decoding="sync"/g)||[]).length,6);
+ const media=JSON.parse(read("config/company-directory-media.json"));
+ assert.deepEqual(media.assets.map(x=>x.path),photos);
+ assert.equal(media.release_authorized,false);assert.equal(media.exclusive_ownership_claim,false);assert.equal(media.independent_legal_verification,false);
+ assert.equal(media.assets.filter(x=>x.claim==="third-party").length,4);
+ for(const item of media.assets){const section=hub.match(new RegExp('<section id="'+item.section+'"[\\s\\S]*?<\\/section>'))?.[0];assert.ok(section?.includes('src="./'+item.path+'" alt="" width="1280" height="720"'));const bytes=readFileSync(new URL("../"+dir+item.path,import.meta.url));assert.equal(bytes.length,item.bytes);assert.equal(createHash("sha256").update(bytes).digest("hex"),item.sha256);assert.equal(bytes.toString("ascii",8,12),"WEBP");}
+ assert.match(hub,/Imágenes ilustrativas\./);
  assert.doesNotMatch(hub,/<span class="co-art"[^>]*><svg/);
  for(const [id,route] of Object.entries({areas:"perfil-corporativo","informacion-corporativa":"perfil-corporativo",proposito:"mision-vision-valores",valores:"mision-vision-valores"}))assert.ok(hub.includes('id="'+id+'" href="./'+route+'.html#'+id+'"'));
  for(const [id,route] of Object.entries(anchors)){
