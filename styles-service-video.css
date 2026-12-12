@@ -28,3 +28,7 @@ body.desset-home-cinematic #empresa-destacada.corporate-summary .institutional-h
 #empresa-destacada .ir-access:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 @media(max-width:700px){body.desset-home-cinematic #empresa-destacada.corporate-summary .institutional-home-link.ir-card{min-height:162px;aspect-ratio:auto;height:max(162px,calc((100vw - 2 * var(--edge))/2))}#empresa-destacada.corporate-summary .ir-card .ir-copy h3{font-size:30px}#empresa-destacada.corporate-summary .ir-card .ir-copy p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#empresa-destacada .ir-video{display:none}#empresa-destacada .ir-arrow{transition:none}}
+
+/* CORPORATE-CARDS-03: same approved tile geometry, distinct posters only. */
+body.desset-home-cinematic #empresa-destacada.corporate-summary .ir-card.ir-empresa{background-image:url("./assets/empresa-poster.webp")}
+body.desset-home-cinematic #empresa-destacada.corporate-summary .ir-card.ir-noticias{background-image:url("./assets/noticias-poster.webp")}

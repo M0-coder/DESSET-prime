@@ -14,7 +14,7 @@ const check=(ok,message)=>{if(!ok)throw Error("Packaged website NOT VERIFIED: "+
 const manifest=JSON.parse(await readFile(resolve(dist,"site-manifest.json"),"utf8"));
 check(manifest.schema==="desset-prime-static-web-package-v1","unknown manifest");
 check(manifest.noindex===true&&manifest.domain==="none","unapproved publication metadata");
-check(manifest.files.length===91,"unexpected file count");
+check(manifest.files.length===95,"unexpected file count");
 const expected=new Set(manifest.files.map(x=>x.path));
 check(expected.size===manifest.files.length,"duplicate entries");
 let total=0;
@@ -112,7 +112,7 @@ check(expected.has("scripts/service-state.js")&&html.includes('src="./scripts/se
 for(const name of appPages){const path=name+".html";check(expected.has(path),"Missing app directory page");assertClosedAppPage(await readFile(resolve(dist,path),"utf8"),name);}
 check(expected.has("assets/desset-app-icon.svg"),"Approved DESSET app icon missing");
 check(expected.has("assets/desset-negocios-app-icon.svg"),"Approved DESSET Negocios icon missing");
-for(const path of ["assets/inversores-fondo.mp4","assets/inversores-poster.webp"])check(expected.has(path)&&html.includes("./"+path),"Missing investor media "+path);
+for(const path of ["assets/inversores-fondo.mp4","assets/inversores-poster.webp","assets/empresa-fondo.mp4","assets/empresa-poster.webp","assets/noticias-fondo.mp4","assets/noticias-poster.webp"])check(expected.has(path)&&html.includes("./"+path),"Missing investor media "+path);
 check(expected.has("assets/aplicaciones-hero.mp4")&& (await readFile(resolve(dist,"aplicaciones.html"),"utf8")).includes('data-src="./assets/aplicaciones-hero.mp4"'),"Applications hero video missing");
 check(expected.has("styles-applications.css"),"Missing app directory stylesheet");
 const availability=await readFile(resolve(dist,"scripts/service-state.js"),"utf8");
