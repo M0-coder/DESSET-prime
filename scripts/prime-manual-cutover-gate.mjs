@@ -93,6 +93,12 @@ export function reviewApplicationsHeroVideo(media){
  const accepted=!!a&&Object.keys(a).length===Object.keys(expected).length&&Object.entries(expected).every(([k,v])=>a[k]===v);
  return {accepted,basis:accepted?"owner-supplied-and-approved-use":"pending",individual_source_verified:false,release_authorized:false};
 }
+export function reviewInvestorCardMedia(media){
+ const expected={"scope":"CORPORATE-IR-02; illustrative investor card only","source":"conversation-upload; matched by source filename and Pixabay asset identifier","source_filename":"204292-923909617.mp4","source_id":"204292","source_url":"https://pixabay.com/videos/stock-market-stock-exchange-trading-204292/","author":"Natures_Embrace","license":"Pixabay Content License","license_url":"https://pixabay.com/service/license-summary/","verification":"source-page-identified","independent_legal_verification":false,"exclusive_ownership_claim":false,"release_authorized":false,"assets":[{"path":"assets/inversores-fondo.mp4","sha256":"ca127516ee1280eca3502b7b9512ebc79b294f66fec8896780296d8220bea1c5","bytes":1419950,"kind":"video"},{"path":"assets/inversores-poster.webp","sha256":"3633dd7b52ea6d97fb2ac7af0ec1c50cec7e698dd26eb44906d5ecb19d724034","bytes":41080,"kind":"poster"}]};
+ const a=media?.investor_card_media;
+ const accepted=!!a&&Object.keys(a).length===Object.keys(expected).length&&Object.keys(expected).every(k=>k==="assets"?Array.isArray(a.assets)&&a.assets.length===2&&expected.assets.every(x=>a.assets.some(y=>Object.keys(x).length===Object.keys(y).length&&Object.keys(x).every(f=>x[f]===y[f]))):a[k]===expected[k]);
+ return {accepted,basis:accepted?"source-page-identified":"pending",individual_source_verified:false,release_authorized:false};
+}
 export function reviewEditorialHomeHero(media){
  const expected={"scope":"HERO-EDITORIAL-01; illustrative home hero only","source":"Pexels stock video montage B HD selected and authorized for integration in the project conversation; illustrative, not actual operations","verification":"owner-selected-stock","independent_legal_verification":false,"exclusive_ownership_claim":false,"release_authorized":false,"assets":[{"path":"assets/desset-hero-editorial.mp4","sha256":"76944235866393f12d88c4ce3869cdf984a13805638af441747f59f318a725b0","bytes":6958330,"kind":"video"},{"path":"assets/desset-hero-editorial-poster.webp","sha256":"e5e3722b910fbc76570c4d9195a44e3508fc3bf56ea1350b2952251af8e3f97b","bytes":51140,"kind":"poster"}],"license":"Pexels License","license_url":"https://www.pexels.com/license/","source_clips":[{"id":"8421345","url":"https://www.pexels.com/download/video/8421345/","start_seconds":1,"duration_seconds":2.4},{"id":"8028715","url":"https://www.pexels.com/download/video/8028715/","start_seconds":2,"duration_seconds":2},{"id":"7287312","url":"https://www.pexels.com/download/video/7287312/","start_seconds":2,"duration_seconds":1.6},{"id":"5903898","url":"https://www.pexels.com/download/video/5903898/","start_seconds":2,"duration_seconds":1.8},{"id":"7835290","url":"https://www.pexels.com/download/video/7835290/","start_seconds":0.5,"duration_seconds":2.2}]};
  const a=media?.editorial_home_hero;
@@ -156,6 +162,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    const homeTalentReview=reviewHomeTalentPhoto(media);
    if(!homeTalentReview.accepted)throw Error('PHOTO-05: scoped homepage photograph review required before production');
    if(!reviewEditorialHomeHero(media).accepted)throw Error("HERO-EDITORIAL-01: scoped usage approval required before production");
+   if(!reviewInvestorCardMedia(media).accepted)throw Error("CORPORATE-IR-02: scoped source record required before production");
    const appHeroReview=reviewApplicationsHeroVideo(media);
    if(!appHeroReview.accepted)throw Error('APP-HERO-VIDEO-01: scoped usage approval required before production');
    const serviceReview=reviewServiceVideos(media);

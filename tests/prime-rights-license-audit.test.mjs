@@ -86,3 +86,5 @@ test('PHOTO-05 modified homepage photo is rejected',t=>{const copy=copyDist(t);w
 test('PHOTO-06 modified original rider photograph rejected',t=>{const copy=copyDist(t);writeFileSync(join(copy,'assets/repartidores-hero-original.jpg'),'changed');assert.throws(()=>checkAssetRightsAndLicenses({...opts,dist:copy}),/NO-GO/);});
 
 test('NEGOCIOS-01 altered yellow icon rejected by rights audit',t=>{const copy=copyDist(t);writeFileSync(join(copy,'assets/desset-negocios-app-icon.svg'),'changed');assert.throws(()=>checkAssetRightsAndLicenses({...opts,dist:copy}),/NO-GO/);});
+
+test("CORPORATE-IR-02 investor media is not claimed as proprietary; tampering rejected",t=>{const r=checkAssetRightsAndLicenses(opts);assert.equal(r.investor_card_media_review.accepted,true);assert.equal(r.investor_card_media_review.individual_source_verified,false);assert.equal(r.investor_card_media.release_authorized,false);assert.ok(!r.assets.some(a=>a.path.startsWith("assets/inversores-")));const copy=copyDist(t);writeFileSync(join(copy,"assets/inversores-fondo.mp4"),"changed");assert.throws(()=>checkAssetRightsAndLicenses({...opts,dist:copy}),/NO-GO/);});

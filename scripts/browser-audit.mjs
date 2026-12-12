@@ -535,7 +535,15 @@ try{
  const loopEvidence=await js('[...document.querySelectorAll("#soluciones video")].map(v=>({loop:v.loop,paused:v.paused,ended:v.ended,time:v.currentTime,duration:v.duration}))');
  if(loopEvidence.length!==2||loopEvidence.some(v=>!v.loop||v.paused||v.ended||v.time>=v.duration-.35))report.failures.push("VIDEO-03 actual loop boundary failed: "+JSON.stringify(loopEvidence));
  report.tests.push({name:"VIDEO-03 both videos cross native loop boundary",loopEvidence});
+ await js('document.querySelector(".ir-card").scrollIntoView({block:"center",behavior:"instant"})');
+ await until(async()=>await js('(()=>{const v=document.querySelector(".ir-video");return v.readyState>=2&&v.videoWidth===960&&v.videoHeight===540&&v.loop&&v.muted&&!v.paused&&v.currentTime>0})()'),"investor video playing");
+ await js('(()=>{const v=document.querySelector(".ir-video");v.currentTime=v.duration-.35})()');
+ await sleep(1300);
+ const irLoop=await js('(()=>{const v=document.querySelector(".ir-video"),c=v.closest(".ir-card"),a=c.querySelector("a"),r=c.getBoundingClientRect(),b=v.getBoundingClientRect();return {loop:v.loop,paused:v.paused,ended:v.ended,time:v.currentTime,duration:v.duration,controls:v.controls,buttons:c.querySelectorAll("button").length,href:a.getAttribute("href"),full:Math.abs(r.width-b.width)<2&&Math.abs(r.height-b.height)<2,fit:getComputedStyle(v).objectFit}})()');
+ if(!irLoop.loop||irLoop.paused||irLoop.ended||irLoop.time>=irLoop.duration-.35||irLoop.controls||irLoop.buttons||irLoop.href!=="./inversores.html"||!irLoop.full||irLoop.fit!=="cover")report.failures.push("CORPORATE-IR-02 loop "+JSON.stringify(irLoop));
+ report.tests.push({name:"CORPORATE-IR-02 native loop and clean card",irLoop});
  const reduced=await viewport(390,844,true);
+ const reducedIR=await js('(()=>{const v=document.querySelector(".ir-video");return v.paused&&!v.getAttribute("src")&&getComputedStyle(v).display==="none"})()');if(!reducedIR)report.failures.push("CORPORATE-IR-02 reduced motion");
  const mobilePhoto=await js('(()=>{const x=document.querySelector("#inicio .prime-photo-image");return {src:x?.currentSrc,width:x?.naturalWidth,height:x?.naturalHeight,loaded:!!x?.complete}})()');
  if(!mobilePhoto.loaded||!mobilePhoto.src?.includes("desset-hero-editorial-poster.webp")||mobilePhoto.width!==1920||mobilePhoto.height!==960)
   report.failures.push("HERO-PHOTO-01 mobile responsive photo not selected: "+JSON.stringify(mobilePhoto));
