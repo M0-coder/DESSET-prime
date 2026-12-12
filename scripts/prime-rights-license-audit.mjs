@@ -8,11 +8,11 @@ import {createHash} from 'node:crypto';
 import {join,resolve,dirname,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {checkPrimeFonts} from './prime-font-licenses.mjs';
-import {reviewSelectedMedia,reviewPrimePageMedia,reviewTalentPhoto,reviewMerchantHeroPhoto,reviewHomeTalentPhoto,reviewRiderHeroPhoto,reviewServiceVideos,reviewApplicationsHeroVideo,reviewEditorialHomeHero,reviewInvestorCardMedia} from './prime-manual-cutover-gate.mjs';
+import {reviewSelectedMedia,reviewPrimePageMedia,reviewTalentPhoto,reviewMerchantHeroPhoto,reviewHomeTalentPhoto,reviewRiderHeroPhoto,reviewServiceVideos,reviewApplicationsHeroVideo,reviewEditorialHomeHero,reviewInvestorCardMedia,reviewCorporateCardMedia} from './prime-manual-cutover-gate.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const requireSafe=(okay,reason)=>{if(!okay)throw Error('NO-GO: '+reason)};
-const isMedia=p=>p==='assets/inversores-fondo.mp4'||p==='assets/desset-hero-editorial.mp4'||p==='assets/aplicaciones-hero.mp4'||/^assets\/servicio-(?:desset|prime)\.mp4$/.test(p)||p==='assets/repartidores-hero-original.jpg'||/^assets\/[a-z0-9-]+\.(?:png|webp|svg|glb)$/.test(p);
+const isMedia=p=>p==='assets/empresa-fondo.mp4'||p==='assets/noticias-fondo.mp4'||p==='assets/inversores-fondo.mp4'||p==='assets/desset-hero-editorial.mp4'||p==='assets/aplicaciones-hero.mp4'||/^assets\/servicio-(?:desset|prime)\.mp4$/.test(p)||p==='assets/repartidores-hero-original.jpg'||/^assets\/[a-z0-9-]+\.(?:png|webp|svg|glb)$/.test(p);
 export function checkAssetRightsAndLicenses({
   dist,register=JSON.parse(readFileSync(join(root,'config/prime-original-assets.json'),'utf8')),
   lock=JSON.parse(readFileSync(join(root,'package-lock.json'),'utf8')),
@@ -89,6 +89,9 @@ export function checkAssetRightsAndLicenses({
  const investor=selected.investor_card_media;
  requireSafe(reviewInvestorCardMedia(selected).accepted,"invalid scoped investor video source record");
  for(const x of investor.assets){requireSafe(!expected.has(x.path),"duplicate investor media");expected.set(x.path,x.sha256);serviceByPath.set(x.path,x);}
+ const corporate=selected.corporate_card_media;
+ requireSafe(reviewCorporateCardMedia(selected).accepted,"invalid corporate card media record");
+ for(const x of corporate.assets){requireSafe(!expected.has(x.path),"duplicate corporate tile media");expected.set(x.path,x.sha256);serviceByPath.set(x.path,x);}
  const appIcon=selected.consumer_app_icon;
  requireSafe(appIcon?.path==='assets/desset-app-icon.svg'&&appIcon.sha256==='85416a7648aa4e772d987febb8cbf832b0d3539feec6555e7b110277e5d65727'&&appIcon.bytes===22423&&appIcon.claim==='owner-approved-design'&&appIcon.source==='conversation-upload'&&appIcon.font_license==='SIL Open Font License 1.1'&&appIcon.font_source==='https://github.com/oliverlalan/Doto'&&appIcon.independent_legal_verification===false&&appIcon.release_authorized===false&&!expected.has(appIcon.path),'invalid approved consumer app icon registry');
  expected.set(appIcon.path,appIcon.sha256);
@@ -147,6 +150,7 @@ export function checkAssetRightsAndLicenses({
   consumer_app_icon:{...appIcon},negocios_app_icon:{...negociosIcon},
   assets_checked:verified.length,assets:verified,archived_media_checked:archived.length,archived_media:archived,
   merchant_hero_media:{...merchant,individual_source_verified:merchant.verification==='individual-source-verified'},merchant_hero_media_review:reviewMerchantHeroPhoto(selected),
+  corporate_card_media:{...corporate,individual_source_verified:false},corporate_card_media_review:reviewCorporateCardMedia(selected),
   investor_card_media:{...investor,individual_source_verified:false},investor_card_media_review:reviewInvestorCardMedia(selected),
   editorial_home_hero:{...editorial,individual_source_verified:false},editorial_home_hero_review:reviewEditorialHomeHero(selected),
   applications_hero_media:{...appHero,individual_source_verified:false},applications_hero_media_review:reviewApplicationsHeroVideo(selected),

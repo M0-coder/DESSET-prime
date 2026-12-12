@@ -196,7 +196,9 @@ async function viewport(width,height,reduce=false,entry=URL){
    homeHeader:style(".site-header").backgroundColor,
    homeRecent:!!document.querySelector(".institutional-recent"),
    homeCorporate:style("#empresa-destacada").backgroundColor,
-   homeCorporateCard:style("#empresa-destacada .institutional-home-link").backgroundColor,
+   homeCorporateCard:style("#empresa-destacada .ir-empresa").backgroundColor,
+   homeInvestorCard:style("#empresa-destacada .ir-card:not(.ir-empresa):not(.ir-noticias)").backgroundColor,
+   corporateCardMedia:[...document.querySelectorAll("#empresa-destacada .institutional-home-link")].map(c=>({background:getComputedStyle(c).backgroundColor,poster:getComputedStyle(c).backgroundImage,heading:getComputedStyle(c.querySelector("h3")).color,arrow:getComputedStyle(c.querySelector(".ir-arrow")).backgroundColor})),
    homeNews:style("#noticias-destacadas").backgroundColor,
    homeTalent:style("#talento-destacado").backgroundColor,
    homeHero:style("#inicio").backgroundColor,
@@ -232,7 +234,7 @@ async function viewport(width,height,reduce=false,entry=URL){
    palette.stageDesignGold!=="#FFC62F"||palette.stageVisualGold!=="#FFC62F"||
    !exactWhite||palette.businessCTA!==brandBlue||
    palette.statementAccent!==brandBlue||palette.statementBackground!==pureWhite||
-   palette.homeHeader!=="rgba(0, 0, 0, 0)"||palette.homeRecent||palette.homeCorporate!==paleBlue||palette.homeCorporateCard!==pureWhite||palette.homeNews!==pureWhite||palette.homeTalent!=="rgb(245, 245, 245)"||palette.homeHero!=="rgb(245, 245, 245)"||
+   palette.homeHeader!=="rgba(0, 0, 0, 0)"||palette.homeRecent||palette.homeCorporate!==paleBlue||palette.homeCorporateCard!=="rgb(10, 25, 39)"||palette.homeInvestorCard!=="rgb(10, 25, 39)"||palette.homeNews!=="rgb(10, 25, 39)"||palette.homeTalent!=="rgb(245, 245, 245)"||palette.homeHero!=="rgb(245, 245, 245)"||
    palette.footerBackground!=="rgb(10, 10, 10)"||palette.navContactBackground!=="rgba(0, 0, 0, 0)"||
    palette.primeHeadingColor!==brandBlue||palette.primeSubtitleColor!==brandBlue||
    palette.institutionalInk!=="#000000"||
@@ -243,6 +245,7 @@ async function viewport(width,height,reduce=false,entry=URL){
    palette.brandNameInk!==pureWhite||
    palette.footerBrandInk!==pureWhite||palette.footerCopyInk!=="rgb(86, 86, 86)")
    fails.push("HERO-EDITORIAL-02: hero CTA must use opaque white outline and white text; brand yellow preserved, home surfaces neutral and 3D controls white: "+JSON.stringify(palette));
+ if(palette.corporateCardMedia.length!==3||palette.corporateCardMedia.some((c,i)=>c.background!=="rgb(10, 25, 39)"||!c.poster.includes("/assets/"+["empresa","inversores","noticias"][i]+"-poster.webp")||c.heading!==pureWhite||c.arrow!==brandBlue))fails.push("CORPORATE-CARDS-03 exact scoped card palette and poster: "+JSON.stringify(palette.corporateCardMedia));
  if(diag.text.some(t=>t.contentWidth>t.visibleWidth+2))fails.push("clipped hero headline");
  if(diag.messageFit.buttons!==0||!diag.messageFit.fullWidth||!diag.messageFit.aboveCTA||!diag.messageFit.inside||diag.messageFit.rows.length!==4||!diag.messageFit.rows.every(Boolean))fails.push("HERO-MESSAGES-02 full-width, no controls, no overflow: "+JSON.stringify(diag.messageFit));
  if(diag.heroFit.typeLeft<diag.heroFit.compositionLeft-2 ||
@@ -535,15 +538,25 @@ try{
  const loopEvidence=await js('[...document.querySelectorAll("#soluciones video")].map(v=>({loop:v.loop,paused:v.paused,ended:v.ended,time:v.currentTime,duration:v.duration}))');
  if(loopEvidence.length!==2||loopEvidence.some(v=>!v.loop||v.paused||v.ended||v.time>=v.duration-.35))report.failures.push("VIDEO-03 actual loop boundary failed: "+JSON.stringify(loopEvidence));
  report.tests.push({name:"VIDEO-03 both videos cross native loop boundary",loopEvidence});
- await js('document.querySelector(".ir-card").scrollIntoView({block:"center",behavior:"instant"})');
- await until(async()=>await js('(()=>{const v=document.querySelector(".ir-video");return v.readyState>=2&&v.videoWidth===960&&v.videoHeight===540&&v.loop&&v.muted&&!v.paused&&v.currentTime>0})()'),"investor video playing");
- await js('(()=>{const v=document.querySelector(".ir-video");v.currentTime=v.duration-.35})()');
+ await js('document.querySelector(".ir-card:not(.ir-empresa):not(.ir-noticias)").scrollIntoView({block:"center",behavior:"instant"})');
+ await until(async()=>await js('(()=>{const v=document.querySelector(".ir-card:not(.ir-empresa):not(.ir-noticias) .ir-video");return v.readyState>=2&&v.videoWidth===960&&v.videoHeight===540&&v.loop&&v.muted&&!v.paused&&v.currentTime>0})()'),"investor video playing");
+ await js('(()=>{const v=document.querySelector(".ir-card:not(.ir-empresa):not(.ir-noticias) .ir-video");v.currentTime=v.duration-.35})()');
  await sleep(1300);
- const irLoop=await js('(()=>{const v=document.querySelector(".ir-video"),c=v.closest(".ir-card"),a=c.querySelector("a"),r=c.getBoundingClientRect(),b=v.getBoundingClientRect();return {loop:v.loop,paused:v.paused,ended:v.ended,time:v.currentTime,duration:v.duration,controls:v.controls,buttons:c.querySelectorAll("button").length,href:a.getAttribute("href"),full:Math.abs(r.width-b.width)<2&&Math.abs(r.height-b.height)<2,fit:getComputedStyle(v).objectFit}})()');
+ const irLoop=await js('(()=>{const v=document.querySelector(".ir-card:not(.ir-empresa):not(.ir-noticias) .ir-video"),c=v.closest(".ir-card"),a=c.querySelector("a"),r=c.getBoundingClientRect(),b=v.getBoundingClientRect();return {loop:v.loop,paused:v.paused,ended:v.ended,time:v.currentTime,duration:v.duration,controls:v.controls,buttons:c.querySelectorAll("button").length,href:a.getAttribute("href"),full:Math.abs(r.width-b.width)<2&&Math.abs(r.height-b.height)<2,fit:getComputedStyle(v).objectFit}})()');
  if(!irLoop.loop||irLoop.paused||irLoop.ended||irLoop.time>=irLoop.duration-.35||irLoop.controls||irLoop.buttons||irLoop.href!=="./inversores.html"||!irLoop.full||irLoop.fit!=="cover")report.failures.push("CORPORATE-IR-02 loop "+JSON.stringify(irLoop));
  report.tests.push({name:"CORPORATE-IR-02 native loop and clean card",irLoop});
+ for(const name of ["empresa","noticias"]){
+ const selector=".ir-"+name+" .ir-video";
+ await js("document.querySelector("+JSON.stringify(selector)+").scrollIntoView({block:'center',behavior:'instant'})");
+ await until(async()=>await js("(()=>{const v=document.querySelector("+JSON.stringify(selector)+");return v.readyState>=2&&v.videoWidth===960&&v.videoHeight===540&&v.loop&&v.muted&&!v.paused&&v.currentTime>0})()"),name+" tile playing");
+ await js("(()=>{const v=document.querySelector("+JSON.stringify(selector)+");v.currentTime=v.duration-.35})()");
+ await sleep(1300);
+ const evidence=await js("(()=>{const v=document.querySelector("+JSON.stringify(selector)+"),c=v.closest('.ir-card');return {loop:v.loop,paused:v.paused,ended:v.ended,time:v.currentTime,duration:v.duration,controls:v.controls,buttons:c.querySelectorAll('button').length,href:c.querySelector('a').getAttribute('href')}})()");
+ if(!evidence.loop||evidence.paused||evidence.ended||evidence.time>=evidence.duration-.35||evidence.controls||evidence.buttons||evidence.href!=="./"+name+".html")report.failures.push("CORPORATE-CARDS-03 "+name+" "+JSON.stringify(evidence));
+ report.tests.push({name:"CORPORATE-CARDS-03 "+name+" native loop",evidence});
+ }
  const reduced=await viewport(390,844,true);
- const reducedIR=await js('(()=>{const v=document.querySelector(".ir-video");return v.paused&&!v.getAttribute("src")&&getComputedStyle(v).display==="none"})()');if(!reducedIR)report.failures.push("CORPORATE-IR-02 reduced motion");
+ const reducedIR=await js('(()=>{const v=document.querySelector(".ir-card:not(.ir-empresa):not(.ir-noticias) .ir-video");return v.paused&&!v.getAttribute("src")&&getComputedStyle(v).display==="none"})()');if(!reducedIR)report.failures.push("CORPORATE-IR-02 reduced motion");
  const mobilePhoto=await js('(()=>{const x=document.querySelector("#inicio .prime-photo-image");return {src:x?.currentSrc,width:x?.naturalWidth,height:x?.naturalHeight,loaded:!!x?.complete}})()');
  if(!mobilePhoto.loaded||!mobilePhoto.src?.includes("desset-hero-editorial-poster.webp")||mobilePhoto.width!==1920||mobilePhoto.height!==960)
   report.failures.push("HERO-PHOTO-01 mobile responsive photo not selected: "+JSON.stringify(mobilePhoto));

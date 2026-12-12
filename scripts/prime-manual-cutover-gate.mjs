@@ -93,6 +93,12 @@ export function reviewApplicationsHeroVideo(media){
  const accepted=!!a&&Object.keys(a).length===Object.keys(expected).length&&Object.entries(expected).every(([k,v])=>a[k]===v);
  return {accepted,basis:accepted?"owner-supplied-and-approved-use":"pending",individual_source_verified:false,release_authorized:false};
 }
+export function reviewCorporateCardMedia(media){
+ const expected={"scope":"CORPORATE-CARDS-03; illustrative home tiles only","source":"conversation-upload","source_filenames":["159678-819389843.mp4","98303-647594769_medium.mp4"],"verification":"owner-supplied-and-approved-preview","license_status":"individual-source-and-license-pending","independent_legal_verification":false,"exclusive_ownership_claim":false,"release_authorized":false,"assets":[{"path":"assets/empresa-fondo.mp4","sha256":"96dbd3e24738785972dd726d5969dcf5298757ea228533949ece51451fa7cbc9","bytes":788294,"kind":"video"},{"path":"assets/empresa-poster.webp","sha256":"442dca997b9210bc55e4a219e7b602a9df57f44e9abf40760e6967732024be73","bytes":28574,"kind":"poster"},{"path":"assets/noticias-fondo.mp4","sha256":"10ca0345b458aa15ce8789fb602646e66afdaeb0ed83db6fdd7200a4c5060da2","bytes":652721,"kind":"video"},{"path":"assets/noticias-poster.webp","sha256":"f808faeee7d219558740400a69d22016b3d25442b0804960af39c151e9e0b345","bytes":102826,"kind":"poster"}]};
+ const actual=media?.corporate_card_media;
+ const accepted=!!actual&&JSON.stringify(actual)===JSON.stringify(expected);
+ return {accepted,basis:accepted?"owner-supplied-and-approved-preview":"pending",individual_source_verified:false,release_authorized:false};
+}
 export function reviewInvestorCardMedia(media){
  const expected={"scope":"CORPORATE-IR-02; illustrative investor card only","source":"conversation-upload; matched by source filename and Pixabay asset identifier","source_filename":"204292-923909617.mp4","source_id":"204292","source_url":"https://pixabay.com/videos/stock-market-stock-exchange-trading-204292/","author":"Natures_Embrace","license":"Pixabay Content License","license_url":"https://pixabay.com/service/license-summary/","verification":"source-page-identified","independent_legal_verification":false,"exclusive_ownership_claim":false,"release_authorized":false,"assets":[{"path":"assets/inversores-fondo.mp4","sha256":"ca127516ee1280eca3502b7b9512ebc79b294f66fec8896780296d8220bea1c5","bytes":1419950,"kind":"video"},{"path":"assets/inversores-poster.webp","sha256":"3633dd7b52ea6d97fb2ac7af0ec1c50cec7e698dd26eb44906d5ecb19d724034","bytes":41080,"kind":"poster"}]};
  const a=media?.investor_card_media;
@@ -163,6 +169,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    if(!homeTalentReview.accepted)throw Error('PHOTO-05: scoped homepage photograph review required before production');
    if(!reviewEditorialHomeHero(media).accepted)throw Error("HERO-EDITORIAL-01: scoped usage approval required before production");
    if(!reviewInvestorCardMedia(media).accepted)throw Error("CORPORATE-IR-02: scoped source record required before production");
+   if(!reviewCorporateCardMedia(media).accepted)throw Error("CORPORATE-CARDS-03: scoped media record required before production");
    const appHeroReview=reviewApplicationsHeroVideo(media);
    if(!appHeroReview.accepted)throw Error('APP-HERO-VIDEO-01: scoped usage approval required before production');
    const serviceReview=reviewServiceVideos(media);
