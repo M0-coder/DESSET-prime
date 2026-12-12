@@ -1,4 +1,4 @@
-import {companyFiles} from "../scripts/company-routes.mjs";
+import {companyFiles,companyDirectoryRoutes} from "../scripts/company-routes.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -36,7 +36,7 @@ for(const dir of ["","dist/"]){
   assert.match(company,/Este sitio no procesa pedidos ni pagos\./);
   assert.match(company,/<h1>Empresa<\/h1>/);
   assert.doesNotMatch(company.replace('<script defer src="./scripts/app.js"></script>',""),/<form\b|<script\b|<iframe\b/i);
-  assert.equal((company.match(/<section id="/g)||[]).length,7);for(const p of companyFiles)assert.ok(company.includes('href="./'+p+'"'),"Directory route missing: "+p);
+  assert.equal((company.match(/<section id="/g)||[]).length,6);for(const p of companyDirectoryRoutes)assert.ok(company.includes('href="./'+p+'.html"'),"Directory route missing: "+p);
   assert.match(docs["index.html"],/href="\.\/empresa\.html">Empresa<\/a>/);
   const css=Buffer.from(read(dir+"styles.css"));
   const rev=createHash("sha1").update("blob "+css.length+"\0").update(css).digest("hex");
