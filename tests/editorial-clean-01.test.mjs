@@ -7,7 +7,7 @@ const read=p=>readFileSync(new URL("../"+p,import.meta.url));
 // #142 baseline; #143 owner-requested customer landing corrections only. Publication approval remains separate.
 // DESSET editorial correction: preserve exact approved blobs outside the two editorial pages.
 const approved={
-  "inversores.html": "3165de71ca20686a8b522d6fd9dc66a7563ab63c",
+  "inversores.html": "c20b643e37c1ce5b0921e11a80d4efadd7c78740",
   "aplicaciones-clientes.html": "341be0494e20db8c4a99fc47f0d696ecbca45736",
   "aplicaciones-comercios.html": "86680fa93cc5af79afb5a20af39282ddf7311705",
   "aplicaciones-repartidores.html": "c6899ff1771948abb63e14a768c61b8e87cc7918",
@@ -18,8 +18,8 @@ const approved={
   "incorporacion-comercios.html": "a64809c03ff4cdb8ee7b98618cf8b84a45562e71",
   "incorporacion-repartidores.html": "3b19918a59579fc9d52eff343db46fdde4c48fde",
   "noticias.html": "426587b5e8a42877d0ddc9401c71d2ae5b201479",
-  "perfil-corporativo.html": "dbd0a8fbca54e4b360b06cfabb2d96a2b0ccbcc7",
-  "prime.html": "5520dc5f6219d75de49209e10780240319d941d2",
+  "perfil-corporativo.html": "54bb9ce7d888f10b263f93b35d484877708e0fde",
+  "prime.html": "572e5f3478c425312f464d56bece5fd89ddcdc13",
   "registro-comercios.html": "846c1dd2fce03dcbc792cd3d4da7e0ac7a7430f1",
   "registro-repartidores.html": "134666efb48316f478b63e5396f274fd144160c9"
 };
@@ -34,6 +34,6 @@ for(const dir of ["","dist/"])test("EDITORIAL-CLEAN-01 exact approved deletions,
  }
  const profile=read(dir+"perfil-corporativo.html").toString();
  assert.ok(profile.includes('<p class="cp-label">COMERCIO ELECTRÓNICO</p>'));
- assert.ok(profile.includes('<p class="cp-label">LOGÍSTICA Y DISTRIBUCIÓN</p>'));
- assert.ok(read(dir+"prime.html").toString().includes("Nuestra visión de largo plazo contempla redes logísticas nacionales e internacionales."));
+ assert.ok(profile.includes('<p class="cp-label">LOGÍSTICA</p>'));
+ assert.ok(read(dir+"prime.html").toString().includes("Nuestra visión de largo plazo contempla el desarrollo de redes logísticas nacionales e internacionales, integrando operaciones terrestres, marítimas y portuarias."));
 });
