@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {contactCategoryIds,contactCandidateUrl,prepareContactLinkRehearsal} from "../scripts/prime-contact-link-rehearsal.mjs";
-const names=["contacto","confianza","noticias","en"];
+const names=["contacto","confianza","noticias"];
 const pages=()=>Object.fromEntries(names.map(name=>[name,readFileSync(new URL("../"+name+".html",import.meta.url),"utf8")]));
 test("all nine contact categories have exact candidate destinations in private rehearsal only",()=>{
  const source=pages(),snapshot=JSON.stringify(source),out=prepareContactLinkRehearsal(source);
@@ -14,6 +14,6 @@ test("all nine contact categories have exact candidate destinations in private r
 });
 test("incomplete category inventory or indexed rehearsal fails closed",()=>{
  const source=pages();assert.throws(()=>prepareContactLinkRehearsal({...source,contacto:source.contacto.replace('id="alianzas"','id="missing"')}));
- assert.throws(()=>prepareContactLinkRehearsal({...source,en:source.en.replace('noindex,nofollow','index,follow')}));
+ assert.throws(()=>prepareContactLinkRehearsal({...source,noticias:source.noticias.replace('noindex,nofollow','index,follow')}));
  assert.throws(()=>prepareContactLinkRehearsal({...source,extra:""}));
 });

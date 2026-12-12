@@ -9,7 +9,7 @@ test("BRAND-DUAL-PALETTE-01 two brand palettes and complete route inventory",()=
  assert.deepEqual(Object.values(plan.palettes.digital).slice(0,6),["#073BBC","#FF3328","#FFC62F","#F7F5EE","#000000","#FFFFFF"]);
  assert.equal(plan.release_authorized,false);
  const pages=plan.page_groups.flatMap(g=>g.pages).sort();
- assert.equal(pages.length,26);assert.equal(new Set(pages).size,26);
+ assert.equal(pages.length,25);assert.equal(new Set(pages).size,25);
  for(const prefix of ["","dist/"]){
   const actual=readdirSync(new URL("../"+prefix,import.meta.url)).filter(x=>x.endsWith(".html")).sort();
   assert.deepEqual(actual,pages);

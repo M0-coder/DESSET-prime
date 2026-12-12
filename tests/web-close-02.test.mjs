@@ -16,7 +16,7 @@ for(const dir of ["","dist/"]){
  assert.ok(html.includes('href="./index.html#negocios"'));
  assert.doesNotMatch(html,/<form\b|<iframe\b|\bon[a-z]+\s*=/i);
  }
- for(const page of ["prime","en","registro-comercios","incorporacion-comercios","registro-repartidores","incorporacion-repartidores","capacitacion-repartidores","aplicaciones-clientes","aplicaciones-comercios","aplicaciones-repartidores"]){
+ for(const page of ["prime","registro-comercios","incorporacion-comercios","registro-repartidores","incorporacion-repartidores","capacitacion-repartidores","aplicaciones-clientes","aplicaciones-comercios","aplicaciones-repartidores"]){
  const html=read(dir+page+".html");
  assert.doesNotMatch(html,/<script defer src="\.\/scripts\/app\.js"><\/script>/);
  assert.doesNotMatch(html,/class="menu-button"/);
