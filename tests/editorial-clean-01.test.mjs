@@ -14,7 +14,7 @@ const approved={
   "aplicaciones.html": "f4aff69411fd7869c321eab90f6c8d8bcf5d59a2",
   "capacitacion-repartidores.html": "c1b536785ed0b7303f76e40f05eb95d7e081c872",
   "confianza.html": "4311b71fb7ebd3f4d55c60d39b4d10ae63b0a026",
-  "historia.html": "c80e30aa2f0a18bb80daf6d034e652c9e9ad70e5",
+  "historia.html": "09d0db36ce5d45f6cdb42f9c88677ccae34ef7ad",
   "incorporacion-comercios.html": "a64809c03ff4cdb8ee7b98618cf8b84a45562e71",
   "incorporacion-repartidores.html": "3b19918a59579fc9d52eff343db46fdde4c48fde",
   "noticias.html": "426587b5e8a42877d0ddc9401c71d2ae5b201479",

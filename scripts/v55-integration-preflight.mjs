@@ -25,7 +25,7 @@ let distributionClosed=false;
 try{assertClosedDistribution(availability,JSON.parse(text("config/app-distribution.json")));distributionClosed=true;}catch{}
 require("Prime remains presentation only",
  /aria-label="Escena conceptual:[^"]*No representa operaciones comerciales activas de DESSET\."/i.test(html)&&
- /Este sitio no procesa pedidos ni pagos\./.test(text("empresa.html"))&&
+ !/\b(?:checkout|payment|submit-order)\b|<form\b|<iframe\b/i.test(text("empresa.html"))&&
  !/data-service-access|data-service-status|data-app-links|APLICACIONES DESSET|Acceso público no habilitado/.test(html)&&
  !/<a\b[^>]*href=["']https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[\/:?#"']|$)/i.test(html)&&
  distributionClosed&&

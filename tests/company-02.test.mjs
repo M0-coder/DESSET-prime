@@ -18,9 +18,13 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
  assert.equal(media.release_authorized,false);assert.equal(media.exclusive_ownership_claim,false);assert.equal(media.independent_legal_verification,false);
  assert.equal(media.assets.filter(x=>x.claim==="third-party").length,4);
  for(const item of media.assets){const section=hub.match(new RegExp('<section id="'+item.section+'"[\\s\\S]*?<\\/section>'))?.[0];assert.ok(section?.includes('src="./'+item.path+'" alt="" width="1280" height="720"'));const bytes=readFileSync(new URL("../"+dir+item.path,import.meta.url));assert.equal(bytes.length,item.bytes);assert.equal(createHash("sha256").update(bytes).digest("hex"),item.sha256);assert.equal(bytes.toString("ascii",8,12),"WEBP");}
- assert.match(hub,/Imágenes ilustrativas\./);
+ assert.doesNotMatch(hub,/Este sitio no procesa pedidos ni pagos|Imágenes ilustrativas|co-notice|co-sublinks/);
  assert.doesNotMatch(hub,/<span class="co-art"[^>]*><svg/);
- for(const [id,route] of Object.entries({areas:"perfil-corporativo","informacion-corporativa":"perfil-corporativo",proposito:"mision-vision-valores",valores:"mision-vision-valores"}))assert.ok(hub.includes('id="'+id+'" href="./'+route+'.html#'+id+'"'));
+ for(const id of ["areas","informacion-corporativa","proposito","valores"])assert.ok(hub.includes('class="co-anchor" id="'+id+'"'));
+ assert.doesNotMatch(hub.match(/<main\b[\s\S]*?<\/main>/)[0],/Relaciones con inversores|href="\.\/inversores\.html"|co-investors/);
+ assert.ok(hub.includes('href="./inversores.html">Inversores</a>'));
+ assert.equal((hub.match(/class="co-card-title"/g)||[]).length,6);
+ for(const card of hub.matchAll(/<section id="[^"]+" class="co-card">([\s\S]*?)<\/section>/g)){assert.equal((card[1].match(/<a\b/g)||[]).length,1);assert.doesNotMatch(card[1],/<p\b/);}
  for(const [id,route] of Object.entries(anchors)){
   assert.equal((hub.match(new RegExp('id="'+id+'"','g'))||[]).length,route==="inversores"?0:1,"directory anchor "+id);
   assert.ok(read(dir+route+".html").includes('id="'+id+'"'),"detail anchor "+id);

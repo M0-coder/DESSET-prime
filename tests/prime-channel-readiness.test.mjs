@@ -150,8 +150,9 @@ test('release accepts exact owner-declared links without claiming admin access o
  }finally{rmSync(directory,{recursive:true,force:true});}
 });
 
-test('company disclosure must remain visible and no duplicate contact rail returns',()=>{
+test('company remains non-transactional and no duplicate contact rail returns',()=>{
  const companyHtml=readFileSync(join(root,'empresa.html'),'utf8');
- assert.throws(()=>inspectInstitutionalChannels({html,serviceState:state,companyHtml:companyHtml.replace('Este sitio no procesa pedidos ni pagos.','')}),/NO-GO/);
+ assert.throws(()=>inspectInstitutionalChannels({html,serviceState:state,companyHtml:companyHtml.replace("form-action 'none'","form-action *")}),/NO-GO/);
+ assert.throws(()=>inspectInstitutionalChannels({html,serviceState:state,companyHtml:companyHtml.replace('</main>','<form action="/checkout"></form></main>')}),/NO-GO/);
  assert.throws(()=>inspectInstitutionalChannels({html:html.replace('</body>','<div class="contact-bottom"></div></body>'),serviceState:state}),/NO-GO/);
 });

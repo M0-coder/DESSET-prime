@@ -6,22 +6,22 @@
 .company-hub h1,.company-detail h1{font-size:clamp(38px,6vw,86px);line-height:1.02;letter-spacing:-.045em;margin:0 0 18px;font-weight:800;overflow-wrap:break-word}
 .company-hub .co-intro p:last-child,.company-detail .co-intro p:last-child{max-width:54ch;margin-bottom:0}
 .company-hub .co-directory,.company-detail .co-body{max-width:1120px;margin:auto;padding:clamp(30px,5vw,72px) var(--edge,24px)}
-.company-hub .co-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.company-hub{background:#000;padding-bottom:32px}.company-hub .co-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:calc(100% - 2 * var(--edge,24px));max-width:1120px;padding:12px;background:#fff;border-radius:0 0 10px 10px}
 .company-hub .co-card{max-width:none;border:0;padding:0;min-width:0;scroll-margin-top:120px}
-.company-hub .co-card a{display:block;color:#000;text-decoration:none;min-height:48px;border-bottom:1px solid #d8dce2;padding-bottom:12px}
+.company-hub .co-card a{display:block;color:#000;text-decoration:none;min-height:48px}
 .company-hub .co-card a:hover .co-card-title{color:var(--blue)}
-.company-hub .co-art{height:clamp(128px,18vw,206px);display:flex;align-items:center;justify-content:center;background:#f4f8fe;overflow:hidden;position:relative;color:var(--blue)}
+.company-hub .co-art{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#f4f8fe;overflow:hidden;position:relative;color:var(--blue)}
 .company-hub .co-art img{width:100%;height:100%;object-fit:cover;display:block}
-.company-hub .co-editorial{background:#000;color:#fff;justify-content:flex-start;padding:clamp(18px,3vw,36px);font-size:clamp(20px,3vw,38px);font-weight:800;line-height:1.12;letter-spacing:-.04em}
-.company-hub .co-governance{background:var(--blue)}
-.company-hub .co-year{font-size:clamp(56px,9vw,100px);justify-content:center}
-.company-hub .co-card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(20px,2.3vw,28px);line-height:1.2;font-weight:800;margin:14px 0 8px}
-.company-hub .co-arrow{font-size:24px;color:var(--blue);flex-shrink:0}
-.company-hub .co-card p{font-size:15px;color:#414141;line-height:1.5;margin:0 0 4px}
-.company-hub .co-card .co-sublinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
-.company-hub .co-sublinks a{font-size:14px;display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--blue)}
-.company-hub .co-notice{max-width:1120px;margin:0 auto;padding:0 var(--edge,24px) 40px;color:#414141}
-.company-hub .co-sublinks a,.company-detail .co-body h3{scroll-margin-top:120px}
+.company-hub .co-card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(14px,1.4vw,17px);line-height:1.35;font-weight:600;margin:8px 0 0;min-height:24px}
+.company-hub .co-arrow{font-size:16px;color:var(--blue);flex-shrink:0}
+.company-hub .co-anchor{display:block;position:relative;scroll-margin-top:140px}
+.company-detail .co-body h3,.company-detail #proposito{scroll-margin-top:120px}
+.company-detail .co-body #valores{max-width:none}
+.company-detail .co-values-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.company-detail .co-values-grid article{min-width:0}
+.company-detail .co-statement{font-weight:700}
+.company-detail .co-legal-note{font-size:14px;color:#414141}
+.company-detail .history-timeline h3{font-size:18px;line-height:1.35;margin:0 0 8px}
 .company-detail .co-body section{max-width:78ch;padding:28px 0;border-bottom:1px solid #d8dce2;scroll-margin-top:120px}
 .company-detail .co-body section:first-child{padding-top:0}
 .company-detail .co-body{min-height:360px}
@@ -31,7 +31,7 @@
 .company-detail .co-back{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:700;margin-top:28px}
 .company-hub a:focus-visible,.company-detail a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .company-hub .co-intro a:focus-visible,.company-detail .co-intro a:focus-visible{outline-color:#fff}
-@media(max-width:700px){.company-hub .co-directory{grid-template-columns:1fr;gap:24px}.company-hub .co-art{height:clamp(140px,45vw,210px)}.company-hub .co-intro,.company-detail .co-intro{padding:32px var(--edge,24px) 42px}.company-detail .co-body section{padding:24px 0}}
+@media(max-width:700px){.company-hub .co-directory,.company-detail .co-values-grid{grid-template-columns:1fr;gap:16px}.company-hub .co-intro,.company-detail .co-intro{padding:32px var(--edge,24px) 42px}.company-detail .co-body section{padding:24px 0}}
 
 /* COMPANY-PROFILE-01: corporate information, scoped only to profile body. */
 .company-detail .co-profile section{max-width:none}
