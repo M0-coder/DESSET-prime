@@ -41,7 +41,7 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
  assert.deepEqual([...directory.matchAll(/href="([^"]+)"/g)].map(x=>x[1]),["./mensaje-direccion.html","./mision-vision-valores.html","./principios.html","./gobierno-corporativo.html","./historia.html","./inversores.html","./confianza.html"]);
  assert.doesNotMatch(main,/<(?:img|video|figure|form|input)\b/);
  const investor=read(dir+"inversores.html"),governance=read(dir+"gobierno-corporativo.html");
- assert.match(investor,/No existe un mecanismo de captación de fondos/);
+ assert.match(investor,/no dispone de mecanismos de captación de fondos ni de suscripción de inversiones/);
  assert.match(governance,/La estructura jurídica y las responsabilidades formales se comunicarán cuando exista documentación acreditada/);
  assert.doesNotMatch(read(dir+"index.html"),/styles-company\.css/);
  assert.ok(Buffer.byteLength(read(dir+companyCss))<=6500);

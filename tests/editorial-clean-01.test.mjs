@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
+// #150: reviewed profile identity paragraph and investor link only; all other pinned pages unchanged.
 // #142 baseline; #143 owner-requested customer landing corrections only. Publication approval remains separate.
 const approved={
   "aplicaciones-clientes.html": "341be0494e20db8c4a99fc47f0d696ecbca45736",
@@ -15,12 +16,12 @@ const approved={
   "incorporacion-comercios.html": "a64809c03ff4cdb8ee7b98618cf8b84a45562e71",
   "incorporacion-repartidores.html": "3b19918a59579fc9d52eff343db46fdde4c48fde",
   "noticias.html": "916efd23dea3a46faf609d9fd1721454eff121bd",
-  "perfil-corporativo.html": "a3891b9485ce852eb37245ca3071f3384c1f4bcc",
+  "perfil-corporativo.html": "06f01c54d4abcb3108882dc98da00187435ff6f2",
   "prime.html": "1b5cd70582402a03eeda44fb9e5c07100e97b6e0",
   "registro-comercios.html": "846c1dd2fce03dcbc792cd3d4da7e0ac7a7430f1",
   "registro-repartidores.html": "134666efb48316f478b63e5396f274fd144160c9"
 };
-for(const dir of ["","dist/"])test("EDITORIAL-CLEAN-01 exact approved deletions, unchanged profile and remaining content "+(dir||"source"),()=>{
+for(const dir of ["","dist/"])test("EDITORIAL-CLEAN-01 exact approved deletions, reviewed profile identity and unchanged remaining content "+(dir||"source"),()=>{
  for(const [page,expected] of Object.entries(approved)){
   const bytes=read(dir+page);
   const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");

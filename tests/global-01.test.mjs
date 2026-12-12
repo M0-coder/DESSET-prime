@@ -2,8 +2,9 @@ import test from "node:test";import assert from "node:assert/strict";import {rea
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
 // Candidate #142: English overview still accurately states no active reception or transactions.
 // CORPORATE-IR-01: reviewed exact navigation-only changes and removal of duplicate investor directory card; English content remains accurate and unchanged.
+// #150: reviewed company identity and aligned English overview with DELIVER ASSETS project status.
 const reviewed={
- "empresa.html":"481feafaa517f561edd4b0ea65f4895e4946a3f2",
+ "empresa.html":"98f7d9e23a145b905cca4551744976f68dd0ff8c",
  "prime.html":"1b5cd70582402a03eeda44fb9e5c07100e97b6e0",
  "contacto.html":"5e8d2973a75117b41aef058098edc6c4803da1e1",
  "confianza.html":"7a195c56be40bc76ebabff8a3f17c7801f1e292f",
@@ -15,6 +16,8 @@ for(const dir of ["","dist/"]){test("GLOBAL-01 English overview and source edito
  assert.match(html,/<html lang="en">/);
  assert.match(html,/name="robots" content="noindex,nofollow"/);
  assert.match(html,/form-action 'none'/);
+ assert.match(html,/DELIVER ASSETS is the business project/);
+ assert.match(html,/Incorporation is in progress/);
  assert.match(html,/does not process orders or payments/);
  assert.match(html,/does not imply active international operations/);
  assert.match(html,/Detailed institutional pages are currently available in Spanish/);
