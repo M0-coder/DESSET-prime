@@ -15,8 +15,6 @@
 .company-hub .co-card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(14px,1.4vw,17px);line-height:1.35;font-weight:600;margin:8px 0 0;min-height:24px}
 .company-hub .co-arrow{font-size:16px;color:var(--blue);flex-shrink:0}
 .company-hub .co-anchor{display:block;position:relative;scroll-margin-top:140px}
-.company-hub .co-investors{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #d8dce2;font-size:15px;font-weight:600;color:#000;text-decoration:none}
-.company-hub .co-investors:hover{color:var(--blue)}
 .company-detail .co-body h3,.company-detail #proposito{scroll-margin-top:120px}
 .company-detail .co-body #valores{max-width:none}
 .company-detail .co-values-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}

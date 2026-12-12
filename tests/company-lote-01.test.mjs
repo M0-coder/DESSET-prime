@@ -64,7 +64,8 @@ for(const dir of ["","dist/"])test("COMPANY-LOTE-01 exact approved content, orde
  }
  const hub=read(dir+"empresa.html");
  assert.doesNotMatch(hub,/co-sublinks|co-notice|Este sitio no procesa pedidos ni pagos|Imágenes ilustrativas/);
- assert.ok(hub.includes('class="co-investors" href="./inversores.html"'));
+ assert.doesNotMatch(hub.match(/<main\b[\s\S]*?<\/main>/)[0],/Relaciones con inversores|href="\.\/inversores\.html"|co-investors/);
+ assert.ok(hub.includes('href="./inversores.html">Inversores</a>'));
  assert.equal((hub.match(/class="co-card"/g)||[]).length,6);
  for(const id of ["areas","informacion-corporativa","proposito","valores"])assert.ok(hub.includes('class="co-anchor" id="'+id+'"'));
  assert.match(read(dir+"mision-vision-valores.html"),/<h2 id="proposito">Misión<\/h2>/);

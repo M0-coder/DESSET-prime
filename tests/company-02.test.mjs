@@ -21,7 +21,8 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
  assert.doesNotMatch(hub,/Este sitio no procesa pedidos ni pagos|Imágenes ilustrativas|co-notice|co-sublinks/);
  assert.doesNotMatch(hub,/<span class="co-art"[^>]*><svg/);
  for(const id of ["areas","informacion-corporativa","proposito","valores"])assert.ok(hub.includes('class="co-anchor" id="'+id+'"'));
- assert.ok(hub.includes('class="co-investors" href="./inversores.html"'));
+ assert.doesNotMatch(hub.match(/<main\b[\s\S]*?<\/main>/)[0],/Relaciones con inversores|href="\.\/inversores\.html"|co-investors/);
+ assert.ok(hub.includes('href="./inversores.html">Inversores</a>'));
  assert.equal((hub.match(/class="co-card-title"/g)||[]).length,6);
  for(const card of hub.matchAll(/<section id="[^"]+" class="co-card">([\s\S]*?)<\/section>/g)){assert.equal((card[1].match(/<a\b/g)||[]).length,1);assert.doesNotMatch(card[1],/<p\b/);}
  for(const [id,route] of Object.entries(anchors)){
