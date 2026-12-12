@@ -5,7 +5,7 @@
   // Exact cut points from the approved 10-second edit, not an independent timer.
   const cues=Array.from(copy.querySelectorAll('[data-at]'));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let visible=true,active=-1;
+  let visible=typeof IntersectionObserver!=='function',active=-1,starting=false,paintReady=false,queued=false;
   function show(time){
     let index=0;
     for(let i=1;i<cues.length;i++)if(time>=Number(cues[i].dataset.at))index=i;
@@ -14,15 +14,26 @@
     cues.forEach((cue,i)=>cue.setAttribute('aria-hidden',String(i!==index)));
   }
   function fallback(){v.removeAttribute('data-ready');show(0);}
-  function allowed(){return !reduced.matches&&!document.hidden&&visible;}
+  function allowed(){return paintReady&&!reduced.matches&&!document.hidden&&visible;}
+  // Give the approved first-paint poster priority before initiating media decoding.
+  // No measurement detection or fixed playback delay: wait for page readiness and an idle slot.
+  function prepare(){
+    if(queued)return;
+    queued=true;
+    const ready=()=>{paintReady=true;void play();};
+    if(typeof requestIdleCallback==='function')requestIdleCallback(ready,{timeout:1000});
+    else ready();
+  }
   async function play(){
-    if(!allowed())return;
+    if(!allowed()||starting||(!v.paused&&v.dataset.ready==='true'))return;
+    starting=true;
     if(!v.getAttribute('src'))v.src=v.dataset.src;
     try{
       await v.play();
       if(!allowed()){v.pause();return;}
       v.dataset.ready='true';show(v.currentTime);
     }catch{if(allowed())fallback();}
+    finally{starting=false;}
   }
   function update(){if(v.dataset.ready==='true'&&!reduced.matches)show(v.currentTime);}
   v.addEventListener('timeupdate',update);
@@ -34,7 +45,9 @@
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else void play();});
   if(typeof IntersectionObserver==='function'){
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)void play();else v.pause();},{threshold:.1});
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.1;if(visible)void play();else v.pause();},{threshold:.1});
     observer.observe(v.parentElement);
-  }else void play();
+  }
+  if(document.readyState==='complete'||typeof window==='undefined')prepare();
+  else window.addEventListener('load',prepare,{once:true});
 })();

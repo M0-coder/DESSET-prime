@@ -40,3 +40,19 @@ test("HERO-MESSAGES-01 playback, real cut points, looping, visibility, error and
  v.events.error();assert.equal(v.dataset.ready,undefined);assert.equal(active(),0);
  reduced.matches=true;reduced.events.change();assert.equal(v.paused,true);assert.equal(v.dataset.ready,undefined);assert.equal(active(),0);
 });
+
+test("PERF-01 editorial video waits for load and idle, preserves visibility and reduced motion",async()=>{
+ const events={},vEvents={},mediaEvents={},attrs={},cues=[0,2.4,4.4,7.8].map(at=>({dataset:{at:String(at)},setAttribute(){}}));
+ const v={dataset:{src:"./assets/desset-hero-editorial.mp4"},currentTime:0,paused:true,parentElement:{},addEventListener(n,f){vEvents[n]=f},getAttribute:n=>attrs[n],set src(s){attrs.src=s},async play(){this.paused=false},pause(){this.paused=true},removeAttribute(n){if(n==="data-ready")delete this.dataset.ready}};
+ const reduced={matches:false,addEventListener(n,f){mediaEvents[n]=f}};
+ const document={readyState:"loading",hidden:false,querySelector:s=>s==="#desset-editorial-video"?v:{querySelectorAll:()=>cues},addEventListener(n,f){events[n]=f}};
+ let observe,idle;const window={addEventListener(n,f){events[n]=f}};
+ runInNewContext(read("scripts/hero-editorial.js").toString(),{document,window,matchMedia:()=>reduced,IntersectionObserver:class{constructor(f){observe=f}observe(){}},requestIdleCallback(f,opts){idle=f;assert.equal(opts.timeout,1000)}});
+ observe([{isIntersecting:true,intersectionRatio:.8}]);assert.equal(attrs.src,undefined);
+ events.load();assert.equal(attrs.src,undefined);assert.equal(typeof idle,"function");
+ document.hidden=true;idle();assert.equal(attrs.src,undefined);
+ document.hidden=false;events.visibilitychange();await new Promise(resolve=>setImmediate(resolve));assert.equal(v.dataset.ready,"true");assert.equal(v.paused,false);
+ observe([{isIntersecting:true,intersectionRatio:.05}]);assert.equal(v.paused,true);
+ reduced.matches=true;observe([{isIntersecting:true,intersectionRatio:.8}]);assert.equal(v.paused,true);
+ reduced.matches=false;mediaEvents.change();await new Promise(resolve=>setImmediate(resolve));assert.equal(v.paused,false);
+});
