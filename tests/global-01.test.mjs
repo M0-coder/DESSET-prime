@@ -1,13 +1,14 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {createHash} from "node:crypto";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
 // Candidate #142: English overview still accurately states no active reception or transactions.
+// CORPORATE-IR-01: reviewed exact navigation-only changes and removal of duplicate investor directory card; English content remains accurate and unchanged.
 const reviewed={
- "empresa.html":"3c10f50685aca404453b6cb35815d7fb1e95112f",
+ "empresa.html":"481feafaa517f561edd4b0ea65f4895e4946a3f2",
  "prime.html":"1b5cd70582402a03eeda44fb9e5c07100e97b6e0",
- "contacto.html":"3c64b31cb8222e970b65b4f393e88badcae3dbf9",
- "confianza.html":"9c3947d3df2da1c66505fc5841d43d99b8ca0a8f",
- "noticias.html":"df5e11721bcfec864c7591a48218a6ebe4ad29d4",
- "talento.html":"ab092b24171da815fc87185329591b6ffb1e0939" // CAREERS-02 reviewed against unchanged English overview; recruitment remains inactive.
+ "contacto.html":"5e8d2973a75117b41aef058098edc6c4803da1e1",
+ "confianza.html":"7a195c56be40bc76ebabff8a3f17c7801f1e292f",
+ "noticias.html":"916efd23dea3a46faf609d9fd1721454eff121bd",
+ "talento.html":"cf48b9e7832ae5efcc36986ccc28bcb545602229" // CAREERS-02 reviewed against unchanged English overview; recruitment remains inactive.
 };
 for(const dir of ["","dist/"]){test("GLOBAL-01 English overview and source editorial review lock "+(dir||"source"),()=>{
  const html=read(dir+"en.html").toString();
