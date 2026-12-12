@@ -16,7 +16,7 @@ export function verifyManualPackage({publicDir,reportPath,sourceSha,seoPolicy}){
  check(['INDEX','NOINDEX'].includes(seoPolicy)&&seoPolicy===m.seo_policy,'SEO policy differs');
  check(m.project==='desset-institucional'&&m.canonical==='https://desset.lat/','Wrong Pages destination');
  check(m.production_authorized===false&&m.production_deployed===false,'Report attempts to authorize production');
- check(m.original_files===95&&m.package_files===99&&Array.isArray(m.assets)&&m.assets.length===99,'Missing/extra source assets');
+ check(m.original_files===94&&m.package_files===98&&Array.isArray(m.assets)&&m.assets.length===98,'Missing/extra source assets');
  check(hash(Buffer.from(JSON.stringify(m.assets)))===m.assets_manifest_sha256,'Manifest SHA changed');
  const want=new Map(),seen=new Set();
  for(const a of m.assets){
@@ -33,7 +33,7 @@ export function verifyManualPackage({publicDir,reportPath,sourceSha,seoPolicy}){
    else {check(stat.isFile()&&!seen.has(rel),'Not a regular file: '+rel);seen.add(rel);}
   }
  }
- scan(publicDir);check(seen.size===99,'Unexpected file count');
+ scan(publicDir);check(seen.size===98,'Unexpected file count');
  for(const path of seen)check(want.has(path),'Unexpected file: '+path);
  for(const [path,spec] of want){
   check(seen.has(path),'Missing file: '+path);
@@ -64,8 +64,6 @@ export function verifyManualPackage({publicDir,reportPath,sourceSha,seoPolicy}){
  assertSeoPage(news,'noticias',seoPolicy);
  const careers=readFileSync(join(publicDir,'talento.html'),'utf8');
  assertSeoPage(careers,'talento',seoPolicy);
- const english=readFileSync(join(publicDir,'en.html'),'utf8');
- assertSeoPage(english,'en',seoPolicy);
  const registration=readFileSync(join(publicDir,'registro-comercios.html'),'utf8');
  check(registration.includes('name="robots" content="noindex,nofollow"')&&registration.includes('rel="canonical" href="https://desset.lat/registro-comercios"'),'Registration page canonical or noindex changed');
  const guide=readFileSync(join(publicDir,'incorporacion-comercios.html'),'utf8');

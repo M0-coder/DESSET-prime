@@ -275,7 +275,7 @@ async function viewport(width,height,reduce=false,entry=URL){
    services.cards.some((c,i)=>c.source!==("./assets/servicio-"+(i?"prime":"desset")+".mp4")||c.poster!==("./assets/servicio-"+(i?"prime":"desset")+"-poster.webp")||!c.muted||!c.loop||!c.inline||!c.full||c.fit!=="cover"||!c.overlay.includes("linear-gradient")||c.titleColor!==(i?brandBlue:pureWhite)||(i===1&&c.primeColor!==brandBlue)||!c.primeStack||!c.centered||!c.inside||c.extra||c.pause||c.radius!==12||Math.abs(c.ratio-16/9)>.04||c.titleTop<=0||c.ctaBottom<=0||c.titleBottom>=c.ctaTop||c.cta.label!=="Conocer más"||c.cta.height<(width<=700?48:56)||Math.abs(c.cta.widthRatio-(width<=700?.78:Math.min(.65,560/(c.height*16/9))))>.025||c.cta.background!==pureWhite||c.cta.color!==brandBlue||c.cta.href!==(i?"./prime.html":"./aplicaciones.html")))
     fails.push("Two visible responsive service brands: "+JSON.stringify(services));
   if(diag.decorativeArrowCount!==0)fails.push("Decorative arrows remain in interactive controls");
- if((width>700&&diag.footerLayout.columns!==4)||diag.footerLayout.groups.join("|")!=="Empresa|Servicios|Aplicaciones|Contacto"||diag.footerLayout.links.length!==14||diag.footerLayout.links.map(x=>x.href).join("|")!=="./empresa.html#quienes-somos|./empresa.html#mision-vision|./empresa.html#valores|#soluciones|./prime.html|./aplicaciones.html|./comercios.html|./repartidores.html|./contacto.html|./confianza.html|./noticias.html|./talento.html|./en.html|./empresa.html#informacion-corporativa"||(width>700&&diag.footerLayout.links.some(x=>!x.inside||x.height<24))||diag.footerLayout.social.length!==5||diag.footerLayout.social.some(x=>x.width<44||x.height<44)||diag.footerLayout.center!=="center"||diag.footerLayout.socialBg!=="rgb(245, 245, 245)"||diag.footerLayout.copyrightBg!=="rgb(245, 245, 245)"||diag.footerLayout.copyright!=="© 2026 DESSET. Todos los derechos reservados.")fails.push("Corporate footer layout: "+JSON.stringify(diag.footerLayout));
+ if((width>700&&diag.footerLayout.columns!==4)||diag.footerLayout.groups.join("|")!=="Empresa|Servicios|Aplicaciones|Contacto"||diag.footerLayout.links.length!==13||diag.footerLayout.links.map(x=>x.href).join("|")!=="./empresa.html#quienes-somos|./empresa.html#mision-vision|./empresa.html#valores|#soluciones|./prime.html|./aplicaciones.html|./comercios.html|./repartidores.html|./contacto.html|./confianza.html|./noticias.html|./talento.html|./empresa.html#informacion-corporativa"||(width>700&&diag.footerLayout.links.some(x=>!x.inside||x.height<24))||diag.footerLayout.social.length!==5||diag.footerLayout.social.some(x=>x.width<44||x.height<44)||diag.footerLayout.center!=="center"||diag.footerLayout.socialBg!=="rgb(245, 245, 245)"||diag.footerLayout.copyrightBg!=="rgb(245, 245, 245)"||diag.footerLayout.copyright!=="© 2026 DESSET. Todos los derechos reservados.")fails.push("Corporate footer layout: "+JSON.stringify(diag.footerLayout));
  const mf=diag.mobileFooterLayout;
  if(mf.visible!==(width<=700)||(width<=700&&(mf.groups.map(g=>g.name).join("|")!=="Empresa|Servicios|Aplicaciones|Contacto"||mf.groups.some(g=>g.height<44||g.links.some(l=>l.height<44))||mf.groups.flatMap(g=>g.links.map(l=>l.href)).join("|")!==diag.footerLayout.links.map(l=>l.href).join("|"))))fails.push("MOBILE-01 compact accessible footer: "+JSON.stringify(mf));
  const partners=diag.partnerLayout;
@@ -938,24 +938,17 @@ try{
   await until(async()=>await js("document.readyState==='complete' && location.pathname.endsWith('/talento.html') && !!document.querySelector('.careers-page')"),"Careers contact destination");
   report.tests.push({name:"Careers navigation "+root,pass:true});
  }
- // GLOBAL-01: English overview, explicit return to Spanish, no independent claims.
+ // GLOBAL-01: Spanish-only institutional navigation until translation approval.
  for(const root of ["","dist/"]){
-  for(const [w,h] of [[1440,900],[768,900],[390,844],[320,700]]){
-   await call("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:1,mobile:w<=800});
-   await call("Page.navigate",{url:pathToFileURL(resolve(root+"en.html")).href});
-   await until(async()=>await js("document.readyState==='complete' && document.documentElement.lang==='en'"),"English overview");
-   await js('document.fonts.ready');
-   const english=await js(`(()=>{const v=document.documentElement.clientWidth;return {title:document.querySelector("h1").textContent,lang:document.documentElement.lang,width:v,scroll:document.documentElement.scrollWidth,sections:[...document.querySelectorAll("main section")].map(e=>e.id),back:document.querySelector("header a[hreflang=es]").getAttribute("href"),forms:document.querySelectorAll("form,input,script,iframe,textarea").length,notice:document.querySelector("#information").textContent.includes("currently available in Spanish"),fit:[...document.querySelectorAll("main section")].every(e=>e.scrollWidth<=e.clientWidth+2)}})()`);
-   if(english.title!=="DESSET — International overview"||english.lang!=="en"||english.sections.join("|")!=="about|business|principles|status|information"||english.scroll>english.width+2||english.back!=="./empresa.html"||english.forms||!english.notice||!english.fit)report.failures.push("GLOBAL-01 "+root+w+": "+JSON.stringify(english));
-   await capture((root?"dist-":"source-")+"en-"+w+"px.png",true);
+  for(const page of ["index.html","empresa.html","prime.html","inversores.html"]){
+   for(const [w,h] of [[1440,900],[390,844]]){
+    await call("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:1,mobile:w<=800});
+    await call("Page.navigate",{url:pathToFileURL(resolve(root+page)).href});
+    await until(async()=>await js("document.readyState==='complete' && document.documentElement.lang==='es'"),"Spanish institutional page");
+    if(await js("!!document.querySelector('a[hreflang=en],a[href$=\"/en.html\"]')"))report.failures.push("GLOBAL-01 English link remains: "+root+page);
+   }
   }
-  await call("Page.navigate",{url:pathToFileURL(resolve(root+"empresa.html")).href});
-  await until(async()=>await js("document.readyState==='complete' && !!document.querySelector('a[hreflang=en]')"),"English language entry");
-  await js('document.querySelector("a[hreflang=en]").click()');
-  await until(async()=>await js("document.readyState==='complete' && location.pathname.endsWith('/en.html') && document.documentElement.lang==='en'"),"English language destination");
-  await js('document.querySelector("header a[hreflang=es]").click()');
-  await until(async()=>await js("document.readyState==='complete' && location.pathname.endsWith('/empresa.html') && document.documentElement.lang==='es'"),"Spanish language return");
-  report.tests.push({name:"Global language navigation "+root,pass:true});
+  report.tests.push({name:"Spanish-only institutional navigation "+root,pass:true});
  }
  // Merchant onboarding preview: responsive disabled fields and no collection.
  for(const root of ["","dist/"]){
