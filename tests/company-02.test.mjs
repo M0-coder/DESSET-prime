@@ -67,3 +67,22 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
  assert.doesNotMatch(read(dir+"index.html"),/styles-company\.css/);
  assert.ok(Buffer.byteLength(read(dir+companyCss))<=6500);
 });
+// COMPANY-MESSAGE-01: preserve the exact founder-approved editorial copy and signature.
+const approvedFounderMessage=[
+  "Fundé DELIVER ASSETS bajo una convicción: el comercio electrónico y la logística deben evolucionar hacia una economía más integrada y eficiente.",
+  "La fragmentación de los mercados, la desconexión entre la oferta y la demanda y las limitaciones en la distribución representan desafíos que requieren soluciones estructurales.",
+  "Nuestra respuesta se articula a través de dos identidades empresariales: DESSET, orientada al comercio electrónico, y DESSET prime, orientada a la logística. Ambas responden a una misma visión, desde funciones distintas y complementarias.",
+  "Considero que el crecimiento empresarial exige disciplina, capacidad de ejecución y responsabilidad. La tecnología debe generar valor real; la inversión debe responder a fundamentos económicos sólidos, y cada compromiso debe estar respaldado por la capacidad de cumplirlo.",
+  "Asumo la responsabilidad de dirigir DELIVER ASSETS con firmeza, integridad y rigor empresarial. La confianza no se exige, se construye; la credibilidad no se declara, se demuestra con decisiones, acciones y resultados.",
+  "El mercado oscila en un péndulo de codicia y miedo. Nuestra dirección no se fundamenta en ninguno de estos extremos, sino en la capacidad de comprender el mercado, anticipar sus transformaciones y actuar con determinación.",
+  "Nuestra ambición no se limita a participar en los mercados existentes. Buscamos transformar su estructura, establecer nuevas capacidades competitivas y consolidar una posición empresarial sólida mediante la inteligencia estratégica, la eficiencia económica y la capacidad de ejecución."
+];
+for(const dir of ["","dist/"])test("COMPANY-MESSAGE-01 exact approved founder message "+(dir||"source"),()=>{
+ const doc=read(dir+"mensaje-direccion.html");
+ const section=doc.match(/<section id="mensaje-direccion" aria-labelledby="mensaje-direccion-title">([\s\S]*?)<\/section>/)?.[1];
+ assert.ok(section);
+ assert.equal(section.trim().split("\n")[0],'<h2 id="mensaje-direccion-title">Crecer con criterio. Construir para permanecer.</h2>');
+ assert.deepEqual([...section.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m=>m[1]),[...approvedFounderMessage,"<strong>Fundador</strong><br>DELIVER ASSETS"]);
+ assert.equal((doc.match(/<h1>/g)||[]).length,1);
+ assert.match(doc,/href="\.\/empresa\.html">Volver a Empresa<\/a>/);
+});
