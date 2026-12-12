@@ -138,13 +138,6 @@
       "styles": [
         "styles-news.css"
       ]
-    },
-    {
-      "name": "Inglés",
-      "pages": [
-        "en.html"
-      ],
-      "styles": []
     }
   ],
   "existing_auxiliary_colors": {

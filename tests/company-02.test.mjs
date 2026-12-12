@@ -31,8 +31,10 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
  assert.deepEqual([...main.matchAll(/<section id="([^"]+)"/g)].map(x=>x[1]),["quienes-somos","informacion-corporativa","areas","informacion-empresa"]);
  assert.equal((main.match(/<tr>/g)||[]).length,8);
  assert.equal((main.match(/<th scope="row">/g)||[]).length,8);
- assert.match(main,/<th scope="row">Denominación reservada<\/th><td>DELIVER ASSETS E\.I\.R\.L\.<\/td>/);
- assert.match(main,/<th scope="row">Constitución<\/th><td>En proceso<\/td>/);
+ assert.match(main,/<th scope="row">Situación societaria<\/th><td>DELIVER ASSETS E\.I\.R\.L\.<\/td>/);
+ assert.match(main,/<th scope="row">Identidades comerciales<\/th><td>DESSET y DESSET prime<\/td>/);
+ assert.doesNotMatch(main,/Movilidad urbana|Transporte nacional|Delivery de última milla|proyecto empresarial/i);
+ assert.match(main,/Flota de reparto para DESSET/);assert.match(main,/Proveedores/);
  assert.match(main,/una vez acreditada la constitución/);
  assert.match(main,/No representan servicios actualmente operativos/);
  assert.equal((main.match(/class="cp-business(?: cp-business--prime)?"/g)||[]).length,2);

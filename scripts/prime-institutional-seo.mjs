@@ -1,6 +1,6 @@
 // Offline policy shared by package and independent verifier. Production workflow remains NOINDEX.
 import {companyRoutes} from "./company-routes.mjs";
-export const institutionalIndexPages=Object.freeze(["index", "empresa",...companyRoutes,"comercios","repartidores","prime","contacto","confianza","noticias","talento","en"]);
+export const institutionalIndexPages=Object.freeze(["index", "empresa",...companyRoutes,"comercios","repartidores","prime","contacto","confianza","noticias","talento"]);
 const selected=new Set(institutionalIndexPages);
 export const canonicalFor=name=>"https://desset.lat/"+(name==="index"?"":name);
 export const expectedRobots=(name,policy)=>policy==="INDEX"&&selected.has(name)?"index,follow":"noindex,nofollow";
