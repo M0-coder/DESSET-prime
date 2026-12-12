@@ -18,7 +18,7 @@ const approved={
   "incorporacion-comercios.html": "a64809c03ff4cdb8ee7b98618cf8b84a45562e71",
   "incorporacion-repartidores.html": "3b19918a59579fc9d52eff343db46fdde4c48fde",
   "noticias.html": "426587b5e8a42877d0ddc9401c71d2ae5b201479",
-  "perfil-corporativo.html": "54bb9ce7d888f10b263f93b35d484877708e0fde",
+  "perfil-corporativo.html": "0460c1670d8ea8ef24bd609e8bce6b2c3f5b3d72",
   "prime.html": "572e5f3478c425312f464d56bece5fd89ddcdc13",
   "registro-comercios.html": "846c1dd2fce03dcbc792cd3d4da7e0ac7a7430f1",
   "registro-repartidores.html": "134666efb48316f478b63e5396f274fd144160c9"
