@@ -21,3 +21,28 @@ Owner requested an institutional investor section. Public access is now an infor
 
 ## CORPORATE-IR-01 — independent investor navigation
 Owner requested independent access to Inversores and Estrategia corporativa. The homepage and shared navigation point directly to inversores.html; Empresa retains six company cards, with no investor content card. The investor page retains its existing informational scope and financial safeguards. No announcement or fundraising authorization. The 2030 Delaware roadmap is a separate future editorial change requiring explicit review and clear distinction between plans and achieved milestones.
+
+
+## IR-03 — Contacto especializado y expediente de inversión (preparación, NO ACTIVACIÓN)
+
+Decisión D-006: sustituir la presentación duplicada por una invitación breve y dos opciones: Consultas de inversión e Información para inversores. La página pública solo abre caminos institucionales. El formulario de recepción, la documentación privada y una eventual operación de financiación son ámbitos separados. No hay aprobación de emisión, suscripción, captación ni recepción de datos personales.
+
+### Canal especializado: contrato de preparación
+- Destino actual: contacto.html#inversion, área informativa sin recepción habilitada. No inventar direcciones, prometer respuestas ni utilizar formularios que no entreguen mensajes.
+- Campos mínimos propuestos para futura validación: nombre y apellidos, empresa/institución (opcional), correo electrónico, consulta (hasta 2000 caracteres), aceptación de aviso de privacidad informado. No solicitar DNI, patrimonio, cuentas bancarias, contraseñas, importe obligatorio, adjuntos ni pagos en el primer contacto.
+- Arquitectura futura: formulario HTTPS → endpoint dedicado con validación servidor, protección anti-abuso y límite de solicitudes → registro privado de consulta con identificador, hora, estado y acceso restringido → aviso a un destinatario corporativo verificado. No enviar datos completos en logs, métricas o avisos; no exponer registros a Internet. No reutilizar bases operativas de comercios o repartidores.
+- Estados propuestos: recibido, en evaluación, conversación abierta, cerrado. Identificador no equivale a aprobación de inversión. Confirmación de recepción solo tras persistencia satisfactoria. Errores explícitos y reintento seguro sin duplicación.
+- Puerta de activación: responsable y destinatario verificados; revisión jurídica y de privacidad, política autorizada con finalidad, conservación y derechos; infraestructura aislada, control de acceso, cifrado, retención y borrado definidos; pruebas de abuso, inyección, duplicados, errores de entrega, acceso no autorizado, recuperación, registros y recepción real extremo a extremo; aprobación expresa del fundador. Hasta entonces mantener CSP form-action none, NOINDEX y no formularios públicos.
+
+### Expediente privado: índice de preparación (sin documentos inventados)
+| Documento | Evidencia / condición de entrega |
+| --- | --- |
+| Identidad jurídica y representación | Registro, identificación tributaria, poderes y autorización comprobados |
+| Presentación empresarial | Modelo y estrategia aprobados, distinguiendo capacidades reales y previstas |
+| Estructura de propiedad y financiación | Titularidad e instrumentos legalmente viables; revisión profesional antes de ofrecer participación |
+| Plan operativo y destino de fondos | Presupuesto y supuestos verificables, hitos y responsables; aprobación de dirección |
+| Información financiera | Registros reales, proyecciones identificadas como hipótesis, riesgos y metodología; sin cifras ficticias |
+| Riesgos y dependencias | Registro técnico, comercial, jurídico, financiero y de seguridad actualizado |
+| Índice y control de acceso | Versiones, propietario, clasificación, aprobaciones, permisos revocables, trazabilidad y eventual NDA según revisión jurídica |
+
+No publicar el expediente en el paquete web. El acceso privado solo se habilita tras verificar identidad, autorización de entrega y condiciones de confidencialidad aplicables. No se presume que los documentos existan. No publicar hasta aprobación de contenido y capacidad real. 

@@ -43,14 +43,20 @@ for(const dir of ["","dist/"]){
  });
 }
 
-// CORPORATE-STRATEGY-01: preserve one canonical investor route and stage-accurate corporate identity.
-for(const dir of ["","dist/"])test("DELIVER ASSETS corporate strategy, six pillars, no speculative claims "+(dir||"source"),()=>{
+// IR-03: owner-approved invitation, two disclosure routes, no active intake or financial offer.
+for(const dir of ["","dist/"])test("DELIVER ASSETS direct investor invitation and two real destinations "+(dir||"source"),()=>{
  const html=read(dir+"inversores.html"),main=html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
  assert.ok(main);assert.match(main,/<h1>Relaciones con inversores<\/h1>/);
- assert.match(main,/DELIVER ASSETS · Comercio, tecnología e infraestructura/);
- const ids=[["inversores-negocio","Tesis empresarial"],["modelo-negocio","Modelo de negocio"],["arquitectura-empresarial","Arquitectura empresarial"],["estrategia-crecimiento","Estrategia de crecimiento"],["asignacion-capital","Asignación de capital"],["creacion-valor","Creación de valor"]];
- let previous=-1;for(const [id,title] of ids){const token='<section id="'+id+'"';const pos=main.indexOf(token);assert.ok(pos>previous,id);assert.equal(main.split(token).length,2);assert.ok(main.slice(pos,main.indexOf("</section>",pos)).includes(">"+title+"</h2>"));previous=pos;}
- for(const id of ["inversores","inversores-documentos","inversores-contacto"])assert.equal(main.split('id="'+id+'"').length,2);
- assert.match(main,/una vez acreditada la constitución/);assert.match(main,/no a sociedades independientes constituidas ni a capacidades operativas acreditadas/);assert.match(main,/no se publican estados financieros ni indicadores de inversión/);assert.match(main,/no dispone de mecanismos de captación de fondos/);assert.match(main,/no constituye una oferta, recomendación ni garantía de rentabilidad/);
- assert.doesNotMatch(main,/<form\b|<iframe\b|<script\b/);assert.match(read(dir+"perfil-corporativo.html"),/<nav class="cp-directory"[\s\S]*?href="\.\/inversores\.html">Relaciones con inversores[\s\S]*?<\/nav>/);
+ assert.match(main,/<h2 id="inversores-title">Invierta en nuestro futuro<\/h2>/);
+ assert.ok(main.includes("Buscamos establecer relaciones con inversores que compartan nuestra ambición empresarial y estén interesados en participar en nuestro crecimiento."));
+ assert.deepEqual([...main.matchAll(/<summary>([^<]+)<\/summary>/g)].map(x=>x[1]),["Consultas de inversión","Información para inversores"]);
+ for(const id of ["inversores","inversores-negocio","modelo-negocio","arquitectura-empresarial","estrategia-crecimiento","asignacion-capital","creacion-valor","inversores-documentos","inversores-contacto"])assert.equal(main.split('id="'+id+'"').length,2);
+ assert.match(main,/<details id="inversores-contacto">[\s\S]*?recepción de consultas aún no está habilitada[\s\S]*?href="\.\/contacto\.html#inversion"/);
+ assert.match(main,/<details id="inversores-documentos">[\s\S]*?href="\.\/perfil-corporativo\.html#informacion-corporativa"/);
+ assert.ok(read(dir+"contacto.html").includes('id="inversion"'));
+ assert.match(main,/no se publican estados financieros ni indicadores de inversión/);
+ assert.match(main,/no dispone de mecanismos de captación de fondos/);
+ assert.match(main,/no constituye una oferta, recomendación ni garantía de rentabilidad/);
+ assert.doesNotMatch(main,/Estrategia corporativa|Tesis empresarial|Modelo de negocio|Arquitectura empresarial|Estrategia de crecimiento|Asignación de capital|Creación de valor|<form\b|<iframe\b|<script\b|<input\b/i);
+ assert.match(read(dir+"perfil-corporativo.html"),/<nav class="cp-directory"[\s\S]*?href="\.\/inversores\.html">Relaciones con inversores[\s\S]*?<\/nav>/);
 });
