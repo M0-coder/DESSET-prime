@@ -713,8 +713,8 @@ try{
    }
    await call("Page.navigate",{url:pathToFileURL(resolve(root+"mensaje-direccion.html")).href});
    await until(async()=>await js("document.readyState==='complete' && !!document.querySelector('#mensaje-direccion')"),"message detail");
-   const message=await js(`(()=>{const e=document.querySelector("#mensaje-direccion");return {title:e.querySelector("h2").textContent,paragraphs:e.querySelectorAll("p").length,fit:e.scrollWidth<=e.clientWidth+2,visible:e.getBoundingClientRect().height>0}})()`);
-   if(message.title!=="Crecer con criterio. Construir para permanecer."||message.paragraphs!==3||!message.fit||!message.visible)report.failures.push("MESSAGE-01 "+root+w+": "+JSON.stringify(message));
+   const message=await js(`(()=>{const e=document.querySelector("#mensaje-direccion");return {title:e.querySelector("h2").textContent,paragraphs:e.querySelectorAll("p").length,signature:e.querySelector("p:last-of-type")?.innerText.replace(/\\s+/g," ").trim(),fit:e.scrollWidth<=e.clientWidth+2,visible:e.getBoundingClientRect().height>0}})()`);
+   if(message.title!=="Crecer con criterio. Construir para permanecer."||message.paragraphs!==8||message.signature!=="Fundador DELIVER ASSETS"||!message.fit||!message.visible)report.failures.push("MESSAGE-01 "+root+w+": "+JSON.stringify(message));
    await call("Page.navigate",{url:pathToFileURL(resolve(root+"historia.html")).href});
    await until(async()=>await js("document.readyState==='complete' && !!document.querySelector('#historia')"),"history detail");
    const history=await js(`(()=>{const e=document.querySelector("#historia"),items=[...e.querySelectorAll(".history-timeline li")];return {year:e.querySelector(".history-year").textContent,items:items.map(n=>n.querySelector("h4").textContent),fit:items.every(n=>n.getBoundingClientRect().left>=0&&n.getBoundingClientRect().right<=document.documentElement.clientWidth+2),ordered:items.every((n,i)=>!i||n.getBoundingClientRect().top>=items[i-1].getBoundingClientRect().bottom-1)}})()`);
