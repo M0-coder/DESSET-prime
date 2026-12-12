@@ -16,7 +16,7 @@
 @media(prefers-reduced-motion:reduce){#soluciones .service *{transition:none!important;animation:none!important}}
 
 /* CORPORATE-IR-02: only the investor card. Source: approved Prueba 01. */
-body.desset-home-cinematic #empresa-destacada.corporate-summary .institutional-home-link.ir-card{position:relative;isolation:isolate;min-height:174px;aspect-ratio:2/1;overflow:hidden;border:0;border-radius:8px;padding:0;background:#0a1927 url("./assets/inversores-poster.webp") center/cover no-repeat;color:#fff}
+body.desset-home-cinematic #empresa-destacada.corporate-summary .institutional-home-link.ir-card{position:relative;isolation:isolate;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:174px;aspect-ratio:2/1;overflow:hidden;border:0;border-radius:8px;padding:0;background:#0a1927 url("./assets/inversores-poster.webp") center/cover no-repeat;color:#fff}
 #empresa-destacada .ir-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #empresa-destacada .ir-card::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.52);pointer-events:none;z-index:1}
 #empresa-destacada .ir-access{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;z-index:2;padding:18px 62px 18px 18px}
@@ -26,5 +26,5 @@ body.desset-home-cinematic #empresa-destacada.corporate-summary .institutional-h
 #empresa-destacada .ir-arrow{position:absolute;right:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#073bbc;color:#fff;transition:background .2s,transform .2s}
 #empresa-destacada .ir-access:hover .ir-arrow{background:#174ddd;transform:translateY(-50%) translateX(2px)}
 #empresa-destacada .ir-access:focus-visible{outline:3px solid #fff;outline-offset:-5px}
-@media(max-width:700px){body.desset-home-cinematic #empresa-destacada.corporate-summary .institutional-home-link.ir-card{min-height:162px}#empresa-destacada.corporate-summary .ir-card .ir-copy h3{font-size:30px}#empresa-destacada.corporate-summary .ir-card .ir-copy p{font-size:14px}}
+@media(max-width:700px){body.desset-home-cinematic #empresa-destacada.corporate-summary .institutional-home-link.ir-card{min-height:162px;aspect-ratio:auto;height:max(162px,calc((100vw - 2 * var(--edge))/2))}#empresa-destacada.corporate-summary .ir-card .ir-copy h3{font-size:30px}#empresa-destacada.corporate-summary .ir-card .ir-copy p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#empresa-destacada .ir-video{display:none}#empresa-destacada .ir-arrow{transition:none}}
