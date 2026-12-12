@@ -37,7 +37,7 @@ for(const dir of ["","dist/"]){
  assert.doesNotMatch(html,/Conectamos la visión del comercio con el futuro de la logística/);
  assert.match(css,/\.prime-page h1 span\{display:block;text-wrap:balance\}/);
  assert.match(html,/EL FUTURO NO TIENE FRONTERAS\./);
- for(const name of ["Paquetería","Distribución","Fulfillment","Tecnología logística"])assert.ok(html.includes("<h3>"+name+"</h3>"));
+ for(const name of ["Paquetería","Distribución","Almacenamiento y fulfillment","Tecnología logística"])assert.ok(html.includes("<h3>"+name+"</h3>"));
  assert.equal((html.match(/class="pr-card"/g)||[]).length,4);
  const photos=["assets/prime-hero-logistica.webp","assets/prime-paqueteria.webp","assets/prime-distribucion.webp","assets/prime-fulfillment.webp","assets/prime-tecnologia-logistica.webp","assets/prime-vision-internacional.webp"];
  for(const path of photos)assert.equal(html.split('src="./'+path+'"').length,2,'Expected one local photograph: '+path);
@@ -47,7 +47,9 @@ for(const dir of ["","dist/"]){
  assert.match(css,/\.pr-vision-art img/);
 
  assert.match(html,/Una visión logística integral/);
- assert.match(html,/Nuestra visión de largo plazo contempla redes logísticas nacionales e internacionales\./);
+ assert.ok(html.includes("Nuestra visión de largo plazo contempla el desarrollo de redes logísticas nacionales e internacionales, integrando operaciones terrestres, marítimas y portuarias."));
+ assert.match(html,/Capacidad transversal de coordinación, automatización, control y trazabilidad/);
+ assert.match(html,/flota de reparto prevista para DESSET/);
  assert.match(html,/Centro logístico ilustrativo/);
  assert.match(html,/Imagen de referencia: vista aérea de un buque de carga en puerto/);
  assert.doesNotMatch(html,/<figcaption\b|class="pr-intro"|class="pr-note"|<p class="pr-kicker">LOGÍSTICA Y DISTRIBUCIÓN<\/p>/);
