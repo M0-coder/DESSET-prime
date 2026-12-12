@@ -46,12 +46,12 @@ for(const dir of ["","dist/"]){
 
 // CORPORATE-STRATEGY-01: preserve one canonical investor route and stage-accurate corporate identity.
 for(const dir of ["","dist/"])test("DELIVER ASSETS corporate strategy, six pillars, no speculative claims "+(dir||"source"),()=>{
- const html=read(dir+"inversores.html"),main=html.match(/<main\\b[\\s\\S]*?<\\/main>/)?.[0];
- assert.ok(main);assert.match(main,/<h1>Relaciones con inversores<\\/h1>/);
+ const html=read(dir+"inversores.html"),main=html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+ assert.ok(main);assert.match(main,/<h1>Relaciones con inversores<\/h1>/);
  assert.match(main,/DELIVER ASSETS · Comercio, tecnología e infraestructura/);
  const ids=[["inversores-negocio","Tesis empresarial"],["modelo-negocio","Modelo de negocio"],["arquitectura-empresarial","Arquitectura empresarial"],["estrategia-crecimiento","Estrategia de crecimiento"],["asignacion-capital","Asignación de capital"],["creacion-valor","Creación de valor"]];
  let previous=-1;for(const [id,title] of ids){const token='<section id="'+id+'"';const pos=main.indexOf(token);assert.ok(pos>previous,id);assert.equal(main.split(token).length,2);assert.ok(main.slice(pos,main.indexOf("</section>",pos)).includes(">"+title+"</h2>"));previous=pos;}
  for(const id of ["inversores","inversores-documentos","inversores-contacto"])assert.equal(main.split('id="'+id+'"').length,2);
  assert.match(main,/su constitución se encuentra en proceso/);assert.match(main,/no a sociedades independientes constituidas ni a capacidades operativas acreditadas/);assert.match(main,/no se publican estados financieros ni indicadores de inversión/);assert.match(main,/no dispone de mecanismos de captación de fondos/);assert.match(main,/no constituye una oferta, recomendación ni garantía de rentabilidad/);
- assert.doesNotMatch(main,/<form\\b|<iframe\\b|<script\\b/);assert.match(read(dir+"perfil-corporativo.html"),/href="\\.\\/inversores\\.html#inversores"/);
+ assert.doesNotMatch(main,/<form\b|<iframe\b|<script\b/);assert.match(read(dir+"perfil-corporativo.html"),/href="\.\/inversores\.html#inversores"/);
 });
