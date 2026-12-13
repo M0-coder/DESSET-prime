@@ -1,0 +1,35 @@
+name: PERF-02 isolated CSS cascade experiment (NO DEPLOY)
+on:
+  push:
+    branches: [perf/lab-css-structural-03]
+permissions:
+  contents: read
+jobs:
+  isolated-css-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.16.0'
+      - name: Verify source and build unchanged official package
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:3d
+          npm run pack:site
+          npm run verify:site
+          node --check scripts/perf-css-lab.mjs
+      - name: Measure interleaved variants on loopback
+        run: node scripts/perf-css-lab.mjs
+      - name: Preserve all raw evidence (not a release artifact)
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: perf-02-css-structural-lab-no-deploy
+          path: reports/perf-css-lab/
+          if-no-files-found: warn
+          retention-days: 14
