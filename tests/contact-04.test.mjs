@@ -15,7 +15,7 @@ for(const dir of ["","dist/"]){
  for(const page of ["index","empresa","comercios","repartidores","prime"]){
  const doc=read(dir+page+".html");assert.ok(doc.includes('href="./contacto.html">Contacto</a>'));assert.ok(!doc.includes("styles-contact.css"));
  }
- assert.ok(read(dir+"index.html").includes('class="nav-contact" href="./contacto.html">Contacto</a>'));
+ assert.ok(read(dir+"index.html").includes('class="nav-contact" href="./contacto.html">Canales DESSET</a>'));
  assert.ok(Buffer.byteLength(css,"utf8")<=3000);
  });
 }
