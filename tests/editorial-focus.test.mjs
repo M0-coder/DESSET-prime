@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {wordmark} from "../scripts/desset-wordmark-contract.mjs";
 
 const root=new URL("../",import.meta.url);
 const html=readFileSync(new URL("index.html",root),"utf8");
@@ -28,7 +29,7 @@ test("no numbered editorial label survives in any visible section, card, diagram
 });
 
 test("primary business narrative remains intelligible without decorative microcopy",()=>{
- for(const heading of ["TU TIEMPO","VALE MÁS","NO ES SOLO","<h3>DESSET</h3>","Comercios","Repartidores","PROVEEDORES","COMERCIOS","PERSONAS","OPERADORES LOGÍSTICOS","LAS BUENAS"]){
+ for(const heading of ["TU TIEMPO","VALE MÁS","NO ES SOLO","<h3>"+wordmark+"</h3>","Comercios","Repartidores","PROVEEDORES","COMERCIOS","PERSONAS","OPERADORES LOGÍSTICOS","LAS BUENAS"]){
   assert.ok(html.includes(heading),"Missing principal heading: "+heading);
  }
  assert.equal((html.match(/class="motion-story-unit motion-story-unit--/g)||[]).length,4);
