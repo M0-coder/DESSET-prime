@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {normalizeDessetWordmark} from "../scripts/desset-wordmark-contract.mjs";
+import {normalizeApprovedCorrection} from "../scripts/desset-wordmark-contract.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
 // #151: owner-approved profile identity, Prime fleet wording and removal of English footer links; exact new blob locks.
 // #142 baseline; #143 owner-requested customer landing corrections only. Publication approval remains separate.
@@ -26,7 +26,7 @@ const approved={
 };
 for(const dir of ["","dist/"])test("EDITORIAL-CLEAN-01 exact approved deletions, reviewed profile identity and unchanged remaining content "+(dir||"source"),()=>{
  for(const [page,expected] of Object.entries(approved)){
-  const bytes=Buffer.from(normalizeDessetWordmark(read(dir+page).toString()));
+  const bytes=Buffer.from(normalizeApprovedCorrection(page,read(dir+page).toString()));
   // Only the expressly authorized shared header label can differ from the historical blob.
   const headerOnlyPages=["aplicaciones.html","confianza.html","historia.html","inversores.html","noticias.html","perfil-corporativo.html"];
   const comparable=headerOnlyPages.includes(page)?Buffer.from(bytes.toString().replace('aria-label="Deliver Assets, ir al inicio"','aria-label="DESSET, ir al inicio"').replace('<span class="brand-name">Deliver Assets</span>','<span class="brand-name">DESSET</span>')):bytes;
