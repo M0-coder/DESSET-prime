@@ -32,3 +32,6 @@
 .nw-footer a{color:var(--blue);font-size:24px;font-weight:650;text-decoration:none}
 .nw-footer p{font-size:12px;color:#565656;margin:12px 0 0}
 @media(max-width:480px){.news-page .nw-filter label{padding:8px 12px}}
+
+/* Empty archives expose one readable state, not nonfunctional filter controls. */
+.news-page .nw-filter[data-archive-state="empty"]>legend,.news-page .nw-filter[data-archive-state="empty"]>label{display:none}

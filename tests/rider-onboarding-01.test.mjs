@@ -7,7 +7,7 @@ for(const dir of ["","dist/"]){
  test("Rider routes are informational, inactive and local "+(dir||"source"),()=>{
  const landing=read(dir+"repartidores.html");
  for(const name of pages){
-  assert.ok(landing.includes('href="./'+name+'.html"'));
+  if(name==="registro-repartidores"){assert.ok(!landing.includes('href="./'+name+'.html"'));assert.ok(read(dir+"incorporacion-repartidores.html").includes('href="./'+name+'.html"'));}else assert.ok(landing.includes('href="./'+name+'.html"'));
   const doc=read(dir+name+".html");
   assert.match(doc,/name="robots" content="noindex,nofollow"/);
   assert.match(doc,/form-action 'none'/);
