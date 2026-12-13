@@ -11,8 +11,6 @@
   <link rel="icon" type="image/png" href="./assets/deliver-assets-mark.png">
   <!-- Approved local poster is the first paint; video loads progressively. -->
   <link rel="preload" as="image" type="image/webp" href="./assets/desset-hero-editorial-poster.webp" fetchpriority="high">
-  <link rel="preload" href="./fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-  <link rel="preload" href="./fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=aea0be0c1c0fb9d353027d9257c4ce48af87d3a2">
   <link rel="stylesheet" href="./styles-v5.css">
   <link rel="stylesheet" href="./styles-system.css">
@@ -21,6 +19,8 @@
   <link rel="stylesheet" href="./styles-typography.css">
   <link rel="stylesheet" href="./styles-service-video.css">
   <link rel="stylesheet" href="./styles-hero-editorial.css">
+  <link rel="preload" href="./fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="preload" href="./fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
   <script defer src="./scripts/app.js"></script>
   <script defer src="./scripts/motion.js"></script>
   <script defer src="./scripts/v5-cinematic.js"></script>
@@ -74,7 +74,7 @@
           </div>
         </div>
         <div class="v4-motion-canvas prime-photo-surface desset-editorial-media" role="img" aria-label="Escena conceptual: comercio, tecnología, distribución y entrega. No representa operaciones comerciales activas de DESSET.">
-          <img class="prime-photo-image" src="./assets/desset-hero-editorial-poster.webp" width="1920" height="960" alt="" decoding="async" loading="eager" fetchpriority="high">
+          <img class="prime-photo-image" src="./assets/desset-hero-editorial-poster.webp" width="1920" height="960" alt="" decoding="sync" loading="eager" fetchpriority="high">
           <video id="desset-editorial-video" poster="./assets/desset-hero-editorial-poster.webp" data-src="./assets/desset-hero-editorial.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
         </div>
         </div>
