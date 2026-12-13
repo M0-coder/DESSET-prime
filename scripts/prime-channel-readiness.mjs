@@ -12,12 +12,13 @@ const defaultAttestation=JSON.parse(readFileSync(join(repositoryRoot,'config/pri
 const reject=(message)=>{throw Error('NO-GO: '+message)};
 const strict=(ok,msg)=>{if(!ok)reject(msg)};
 
-export function inspectInstitutionalChannels({html,serviceState,companyHtml=readFileSync(join(repositoryRoot,'empresa.html'),'utf8'),attestation=defaultAttestation}){
+export function inspectInstitutionalChannels({html,serviceState,companyHtml=readFileSync(join(repositoryRoot,'empresa.html'),'utf8'),profileHtml=readFileSync(join(repositoryRoot,'perfil-corporativo.html'),'utf8'),attestation=defaultAttestation}){
  strict(typeof html==='string'&&html.includes('<html lang="es">'),'Prime Spanish HTML missing');
  strict(html.includes('id="contacto"')&&html.includes('aria-labelledby="contact-title"'),'institutional contact missing');
  strict(typeof companyHtml==='string'&&companyHtml.includes("form-action 'none'")&&companyHtml.includes('id="informacion-corporativa"')&&
-  html.includes('href="./empresa.html#informacion-corporativa"'),'company CSP or accessible corporate information missing');
- strict(!/<form\b|<iframe\b|\b(?:checkout|payment|submit-order)\b/i.test(companyHtml),'unapproved transactional company UI');
+  typeof profileHtml==='string'&&profileHtml.includes("form-action 'none'")&&profileHtml.includes('id="informacion-corporativa"')&&
+  html.includes('href="./perfil-corporativo.html#informacion-corporativa"'),'company CSP or accessible corporate information missing');
+ strict(!/<form\b|<iframe\b|\b(?:checkout|payment|submit-order)\b/i.test(companyHtml)&&!/<form\b|<iframe\b|\b(?:checkout|payment|submit-order)\b/i.test(profileHtml),'unapproved transactional company UI');
  try{assertClosedDistribution(serviceState);}catch{reject('published app claim not authorized');}
  strict(!/<form\b/i.test(html)&&!/\b(?:checkout|payment|submit-order)\b/i.test(html),'unapproved transactional UI');
  strict(attestation?.schema==='desset-prime-social-owner-attestation-v1'&&
@@ -120,7 +121,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const [htmlPath,statePath,reportPath,mode]=process.argv.slice(2);
   strict(htmlPath&&statePath&&isAbsolute(htmlPath)&&isAbsolute(statePath),'absolute source paths required');
-  let report=inspectInstitutionalChannels({html:readFileSync(htmlPath,'utf8'),serviceState:readFileSync(statePath,'utf8'),companyHtml:readFileSync(join(dirname(htmlPath),'empresa.html'),'utf8')});
+  let report=inspectInstitutionalChannels({html:readFileSync(htmlPath,'utf8'),serviceState:readFileSync(statePath,'utf8'),companyHtml:readFileSync(join(dirname(htmlPath),'empresa.html'),'utf8'),profileHtml:readFileSync(join(dirname(htmlPath),'perfil-corporativo.html'),'utf8')});
   if(mode==='--accept-owner-declaration'){
    const {RELEASE_SHA,GITHUB_SHA}=process.env;
    // Human authorization already occurred in GitHub's protected environment.

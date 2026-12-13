@@ -145,6 +145,7 @@ test('release accepts exact owner-declared links without claiming admin access o
  try{
   const unknown=join(directory,'index.html');
   writeFileSync(join(directory,'empresa.html'),readFileSync(join(root,'empresa.html'),'utf8'));
+  writeFileSync(join(directory,'perfil-corporativo.html'),readFileSync(join(root,'perfil-corporativo.html'),'utf8'));
   writeFileSync(unknown,html.replace('</body>','<a href="https://example.org/">otro</a></body>'));
   assert.equal(check({},unknown).status,2);
  }finally{rmSync(directory,{recursive:true,force:true});}
@@ -152,6 +153,10 @@ test('release accepts exact owner-declared links without claiming admin access o
 
 test('company remains non-transactional and no duplicate contact rail returns',()=>{
  const companyHtml=readFileSync(join(root,'empresa.html'),'utf8');
+ const profileHtml=readFileSync(join(root,'perfil-corporativo.html'),'utf8');
+ assert.throws(()=>inspectInstitutionalChannels({html,serviceState:state,profileHtml:profileHtml.replace('id="informacion-corporativa"','id="missing"')}),/NO-GO/);
+ assert.throws(()=>inspectInstitutionalChannels({html,serviceState:state,profileHtml:profileHtml.replace("form-action 'none'","form-action *")}),/NO-GO/);
+ assert.throws(()=>inspectInstitutionalChannels({html,serviceState:state,profileHtml:profileHtml.replace('</main>','<form></form></main>')}),/NO-GO/);
  assert.throws(()=>inspectInstitutionalChannels({html,serviceState:state,companyHtml:companyHtml.replace("form-action 'none'","form-action *")}),/NO-GO/);
  assert.throws(()=>inspectInstitutionalChannels({html,serviceState:state,companyHtml:companyHtml.replace('</main>','<form action="/checkout"></form></main>')}),/NO-GO/);
  assert.throws(()=>inspectInstitutionalChannels({html:html.replace('</body>','<div class="contact-bottom"></div></body>'),serviceState:state}),/NO-GO/);

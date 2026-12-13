@@ -12,8 +12,8 @@ for(const dir of ["","dist/"]){
  assert.equal((html.match(/id="main-nav"/g)||[]).length,1);
  assert.equal((html.match(/class="menu-button"/g)||[]).length,1);
  assert.ok(html.includes('href="./index.html#soluciones"'));
- assert.ok(html.includes('href="./index.html#ecosistema"'));
- assert.ok(html.includes('href="./index.html#negocios"'));
+ assert.ok(html.includes('href="./perfil-corporativo.html#desset-negocio"'));
+ assert.ok(html.includes('href="./prime.html"'));
  assert.doesNotMatch(html,/<form\b|<iframe\b|\bon[a-z]+\s*=/i);
  }
  for(const page of ["prime","registro-comercios","incorporacion-comercios","registro-repartidores","incorporacion-repartidores","capacitacion-repartidores","aplicaciones-clientes","aplicaciones-comercios","aplicaciones-repartidores"]){
@@ -29,7 +29,7 @@ test("WEB-CLOSE-02 rejects missing, redirected or extra navigation and scripts",
  doc.replace('href="./aplicaciones.html">Aplicaciones','href="./empresa.html">Aplicaciones'),
  doc.replace('<script defer src="./scripts/app.js"></script>',''),
  doc.replace('</head>','<script defer src="./scripts/motion.js"></script></head>'),
- doc.replace('href="./index.html#ecosistema"','href="./index.html#negocios"')
+ doc.replace('href="./perfil-corporativo.html#desset-negocio"','href="./index.html#negocios"')
  ]){
  assert.notEqual(mutated,doc);assert.throws(()=>assertInstitutionalNavigation(home,mutated,"empresa"));
  }

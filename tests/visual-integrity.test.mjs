@@ -33,7 +33,7 @@ test("bright red stays an approved brand accent, while small text on red is dark
  assert.doesNotMatch(css,/\.audiences \.audience:nth-child\(2\) \.audience-no/);
 });
 test("DESSET gold service rail has four substantive benefits and responsive geometry; approved high-contrast foreground",()=>{
- const rail=html.split('<div class="v4-hero-rail" role="list" aria-label="Áreas de servicios de DESSET">')[1]?.split("\n    </section>")[0]||"";
+ const rail=html.split('<div class="v4-hero-rail" role="list" aria-label="Áreas de actividad de DELIVER ASSETS">')[1]?.split("\n    </section>")[0]||"";
  assert.ok(rail.length>600,"Accessible service rail must exist in hero");
  assert.equal((rail.match(/class="v4-rail-item" role="listitem"/g)||[]).length,4);
  assert.equal((rail.match(/<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/g)||[]).length,4);

@@ -6,7 +6,7 @@ for(const dir of ["","dist/"]){
  test("PRIME-01 isolated editorial route and truthful institutional claims "+(dir||"source"),()=>{
  const html=read(dir+"prime.html"),css=read(dir+"styles-prime.css");
  const header=html.match(/<header class="site-header">([\s\S]*?)<\/header>/)?.[1]||"";
- assert.match(header,/<a href="\.\/index\.html" class="brand prime-header-brand" aria-label="DESSET Prime, ir al inicio"><span class="brand-name">DESSET <span class="pr-wordmark">Prime<\/span><\/span><\/a>/);
+ assert.match(header,/<a href="\.\/index\.html" class="brand prime-header-brand" aria-label="DESSET prime, volver al portal de DELIVER ASSETS"><span class="brand-name">DESSET <span class="pr-wordmark">Prime<\/span><\/span><\/a>/);
  assert.doesNotMatch(header,/<img\b|<svg\b|brand-mark/);
  assert.match(css,/\.prime-header-brand \.brand-name\{[^}]*color:var\(--blue\);[^}]*font-weight:800/);
  assert.match(css,/\.prime-header-brand \.pr-wordmark\{[^}]*font-size:1em;[^}]*font-weight:500;[^}]*font-style:normal;[^}]*color:inherit/);
@@ -25,7 +25,7 @@ for(const dir of ["","dist/"]){
  assert.equal((home.match(/class="prime-service-cta"/g)||[]).length,1);
  const desset=home.match(/<article class="service service--main">([\s\S]*?)<\/article>/)?.[1]||"";
  assert.doesNotMatch(desset,/prime-service-cta/);
- assert.ok(desset.includes('<a class="desset-service-cta" href="./aplicaciones.html" aria-label="Conocer más sobre las aplicaciones DESSET">Conocer más <svg'));
+ assert.ok(desset.includes('<a class="desset-service-cta" href="./perfil-corporativo.html#desset-negocio" aria-label="Conocer más sobre DESSET">Conocer más <svg'));
  assert.equal((home.match(/class="desset-service-cta"/g)||[]).length,1);
  assert.doesNotMatch(service,/desset-service-cta/);
  assert.match(read(dir+"styles-service-video.css"),/\.service-body a\{[^}]*min-height:56px[^}]*background:#fff;color:#073bbc/);

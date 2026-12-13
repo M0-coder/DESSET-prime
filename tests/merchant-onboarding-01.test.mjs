@@ -7,7 +7,7 @@ for(const dir of ["","dist/"])test("Merchant registration remains inactive witho
  assert.match(page,/form-action 'none'/);
  assert.doesNotMatch(page,/<(?:form|script|iframe)\b|https?:\/\/|mailto:|tel:/i);
  }
- assert.match(merchant,/href="\.\/registro-comercios.html"/);
+ assert.doesNotMatch(merchant,/href="\.\/registro-comercios.html"/);assert.match(guide,/href="\.\/registro-comercios.html"/);
  assert.match(merchant,/href="\.\/incorporacion-comercios.html"/);
  assert.match(reg,/recepción de solicitudes aún no está habilitada/);
  for(const field of reg.matchAll(/<(?:input|select|textarea|button)\b[^>]*>/g))assert.match(field[0],/\bdisabled\b/);

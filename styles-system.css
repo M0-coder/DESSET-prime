@@ -240,3 +240,5 @@ h1,h2,h3,h4 {text-wrap:balance;}
 #soluciones .service--main .desset-service-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;margin-top:12px;border:1px solid #fff;border-radius:10px;background:#fff;color:#073bbc;font-size:14px;line-height:1.4;font-weight:750;text-align:center;text-decoration:none}
 #soluciones .service--main .desset-service-cta:hover{background:#e2ebff;color:#073bbc;border-color:#e2ebff}
 #soluciones .service--main .desset-service-cta:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+@media(max-width:360px){.site-header .brand{gap:6px}.site-header .brand-name{font-size:15px}.site-header .brand-mark{width:36px}}

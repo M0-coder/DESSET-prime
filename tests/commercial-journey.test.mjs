@@ -14,7 +14,7 @@ test("Two direct commercial contact paths replace generic stakeholder cards",()=
  assert.match(cards[0][2],/<h3>Comercios<\/h3>/);
  assert.match(cards[1][2],/<h3>Repartidores<\/h3>/);
  assert.doesNotMatch(section,/¿TU NEGOCIO|<h3>Personas|<h3>Aliados|business-pitch-body|Plantear una colaboración/);
- assert.doesNotMatch(html,/Conectamos personas, negocios y mercados/);assert.match(html,/href="\.\/aplicaciones\.html" aria-label="Conocer más sobre las aplicaciones DESSET"/);
+ assert.doesNotMatch(html,/Conectamos personas, negocios y mercados/);assert.match(html,/href="\.\/perfil-corporativo\.html#desset-negocio" aria-label="Conocer más sobre DESSET"/);
  assert.match(readFileSync(new URL("../prime.html",import.meta.url),"utf8"),/No corresponde a pedidos ni entregas activas/i);
  assert.doesNotMatch(readFileSync(new URL("../empresa.html",import.meta.url),"utf8"),/<form\b|<iframe\b|\b(?:checkout|payment|submit-order)\b/i);
  assert.doesNotMatch(html,/más de [0-9]+ (?:comercios|clientes|repartidores)|entregas en tiempo real|compra ahora/i);

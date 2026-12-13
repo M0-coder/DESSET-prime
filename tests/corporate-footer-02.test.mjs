@@ -14,10 +14,11 @@ test('corporate summary is the last main section with the three approved cards',
 test('homepage footer retains real links and responsive navigation',()=>{
   const footer=html.split('<footer class="site-footer home-footer-dark">')[1];
   assert.ok(footer);
-  assert.deepEqual([...footer.matchAll(/<strong>([^<]+)<\/strong>/g)].map(m=>m[1]),['Empresa','Servicios','Aplicaciones','Contacto']);
-  assert.deepEqual([...footer.matchAll(/<summary>([^<]+)<\/summary>/g)].map(m=>m[1]),['Empresa','Servicios','Aplicaciones','Contacto']);
+  assert.deepEqual([...footer.matchAll(/<strong>([^<]+)<\/strong>/g)].map(m=>m[1]),['Empresa','Negocios','Aplicaciones','Contacto']);
+  assert.deepEqual([...footer.matchAll(/<summary>([^<]+)<\/summary>/g)].map(m=>m[1]),['Empresa','Negocios','Aplicaciones','Contacto']);
   assert.equal((footer.match(/data-footer-channel=/g)||[]).length,5);
-  assert.match(footer,/<p>© 2026 DESSET\. Todos los derechos reservados\.<\/p>\s*<\/footer>/);
+  assert.equal((footer.match(/href="\.\/inversores\.html">Inversores<\/a>/g)||[]).length,2);
+  assert.match(footer,/<p>© 2026 DELIVER ASSETS\. Todos los derechos reservados\.<\/p>\s*<\/footer>/);
 });
 test('approved layout stays scoped to homepage and collapses on mobile',()=>{
   assert.match(css,/body\.desset-home-cinematic #empresa-destacada\.corporate-summary \.institutional-home-grid\{\s*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
