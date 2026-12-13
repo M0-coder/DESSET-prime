@@ -16,7 +16,7 @@
   function fallback(){v.removeAttribute('data-ready');v.dataset.error='true';show(0);}
   function allowed(){return paintReady&&!reduced.matches&&!document.hidden&&visible;}
   // Give the approved first-paint poster priority before initiating media decoding.
-  // Start after the actual poster decodes, not after unrelated images finish loading.
+  // Schedule playback once initial page loading settles; the native poster remains visible.
   function prepare(){
     if(queued)return;
     queued=true;
@@ -48,8 +48,6 @@
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.1;if(visible)void play();else v.pause();},{threshold:.1});
     observer.observe(v.parentElement);
   }
-  const poster=v.parentElement?.querySelector?.('img');
-  if(poster&&typeof poster.decode==='function')poster.decode().then(prepare,prepare);
-  else if(document.readyState==='complete'||typeof window==='undefined')prepare();
+  if(document.readyState==='complete'||typeof window==='undefined')prepare();
   else window.addEventListener('load',prepare,{once:true});
 })();

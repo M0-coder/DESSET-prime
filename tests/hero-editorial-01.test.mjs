@@ -37,7 +37,7 @@ test("HERO-MESSAGES-01 playback, real cut points, looping, visibility, error and
  doc.hidden=true;doc.events.visibilitychange();assert.equal(v.paused,true);
  doc.hidden=false;doc.events.visibilitychange();await new Promise(resolve=>setImmediate(resolve));assert.equal(v.paused,false);
  v.currentTime=7.8;v.events.timeupdate();assert.equal(active(),3);
- v.events.error();assert.equal(v.dataset.ready,undefined);assert.equal(active(),0);
+ v.events.error();assert.equal(v.dataset.ready,undefined);assert.equal(v.dataset.error,"true");assert.equal(active(),0);
  reduced.matches=true;reduced.events.change();assert.equal(v.paused,true);assert.equal(v.dataset.ready,undefined);assert.equal(active(),0);
 });
 
@@ -58,16 +58,9 @@ test("PERF-01 editorial video waits for load and idle, preserves visibility and 
 });
 
 
-test("PERF-02 decodes the approved poster before scheduling video, without waiting for unrelated images",async()=>{
- let complete,idle,observe,played=0;const attrs={};const events={};
- const poster={decode:()=>new Promise(resolve=>{complete=resolve})};
- const video={dataset:{src:"./assets/desset-hero-editorial.mp4"},parentElement:{querySelector:()=>poster},paused:true,currentTime:0,addEventListener(n,f){events[n]=f},getAttribute:n=>attrs[n],set src(s){attrs.src=s},async play(){played++;this.paused=false},pause(){this.paused=true},removeAttribute(n){if(n==="data-ready")delete this.dataset.ready}};
- const doc={readyState:"loading",hidden:false,querySelector:s=>s==="#desset-editorial-video"?video:{querySelectorAll:()=>[]},addEventListener(){}};
- const reduced={matches:false,addEventListener(){}};
- runInNewContext(read("scripts/hero-editorial.js").toString(),{document:doc,window:{addEventListener(){throw Error("Must not wait for window load")}},matchMedia:()=>reduced,IntersectionObserver:class{constructor(f){observe=f}observe(){}},requestIdleCallback(f){idle=f}});
- observe([{isIntersecting:true,intersectionRatio:.8}]);assert.equal(played,0);assert.equal(idle,undefined);
- complete();await new Promise(resolve=>setImmediate(resolve));assert.equal(typeof idle,"function");assert.equal(played,0);
- idle();await new Promise(resolve=>setImmediate(resolve));assert.equal(played,1);assert.equal(video.dataset.ready,"true");
- events.error();assert.equal(video.dataset.error,"true");assert.equal(video.dataset.ready,undefined);
- assert.match(read("styles-hero-editorial.css").toString(),/video\[data-error="true"\]\{opacity:0\}/);
+test("PERF-02 native poster stays visible before playback and falls back on video errors",()=>{
+ const css=read("styles-hero-editorial.css").toString(),html=read("index.html").toString();
+ assert.match(html,/id="desset-editorial-video" poster="\.\/assets\/desset-hero-editorial-poster\.webp"/);
+ assert.match(css,/\.desset-editorial-media video\{opacity:1\}/);
+ assert.match(css,/video\[data-error="true"\]\{opacity:0\}/);
 });
