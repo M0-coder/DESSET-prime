@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {normalizeDessetWordmark,dessetWordmark} from "../scripts/desset-wordmark-contract.mjs";
 // Exact approved pre-PR #163 blobs, with the shared institutional header as the sole exception.
 const approved={
   "aplicaciones-clientes.html": "341be0494e20db8c4a99fc47f0d696ecbca45736",
@@ -34,7 +35,12 @@ const headerPages=new Set(["aplicaciones.html","comercios.html","confianza.html"
 const sha=bytes=>createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
 for(const dir of ["","dist/"])test("RESTORE: all 25 HTML pages retain exact pre-PR #163 content except the authorized header name "+(dir||"source"),()=>{
  for(const [page,expected] of Object.entries(approved)){
-  const bytes=readFileSync(new URL("../"+dir+page,import.meta.url));
+  const raw=readFileSync(new URL("../"+dir+page,import.meta.url),"utf8");
+  const original=normalizeDessetWordmark(raw);
+  const expectedWordmarks=[...original.matchAll(/(<(?:a|h3|span)\b[^>]*>)DESSET(<\/(?:a|h3|span)>)/g)].length;
+  assert.equal(raw.split(dessetWordmark).length-1,expectedWordmarks,page+" exact approved wordmark count");
+  assert.equal(raw,original.replace(/(<(?:a|h3|span)\b[^>]*>)DESSET(<\/(?:a|h3|span)>)/g,(_,a,b)=>a+dessetWordmark+b),page+" only standalone labels replaced");
+  const bytes=Buffer.from(original);
   if(!headerPages.has(page)){assert.equal(sha(bytes),expected,page);continue;}
   const html=bytes.toString();
   assert.equal(html.split('<span class="brand-name">Deliver Assets</span>').length,2,page);

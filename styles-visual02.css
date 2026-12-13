@@ -210,3 +210,6 @@ body:has(#inicio) .site-footer.home-footer-dark>p{
  body:has(#inicio) .site-footer.home-footer-dark{gap:16px;padding-block:28px 20px}
  body:has(#inicio) .home-footer-dark .mobile-footer{border-top:1px solid #444;gap:8px 16px}
 }
+
+/* Approved C1.2 service-blue ground only on dark surfaces. */
+.home-footer-dark svg.pixel-new,#soluciones .service--main h3 svg.pixel-new{background:#DBE8F4}
