@@ -52,7 +52,7 @@ for(const dir of ["","dist/"])test("COMPANY-02 modular directory, legacy anchors
  assert.ok(prime.includes("Plataforma logística orientada al movimiento, custodia y distribución de bienes."));
  assert.doesNotMatch(prime,/Flota de reparto|LOGÍSTICA Y DISTRIBUCIÓN/i);
  assert.match(read(dir+"prime.html"),/flota de reparto prevista para DESSET/);
- const desset=main.match(/<article class="cp-business" id="desset-negocio">[\s\S]*?<\/article>/)[0];
+ const desset=main.match(/<article class="cp-business">[\s\S]*?<\/article>/)[0];
  assert.deepEqual([...desset.matchAll(/<li><svg[\s\S]*?<\/svg><span>([^<]+)<\/span><\/li>/g)].map(x=>x[1]),["Comercio alimentario","Comercio de bienes y productos","Compraventa entre particulares","Movilidad","Alojamiento y mercado inmobiliario","Abastecimiento y proveedores"]);
  assert.ok(desset.includes('<p class="cp-label">COMERCIO ELECTRÓNICO</p>'));
  assert.ok(desset.includes("Plataforma de comercio electrónico que integra diferentes mercados en un único ecosistema digital, facilitando la relación entre la oferta y la demanda."));

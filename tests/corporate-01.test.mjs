@@ -22,13 +22,13 @@ for(const dir of ["","dist/"]){
    }
   }
   for(const [name,doc] of Object.entries(docs)){
-   if(["registro-comercios.html","incorporacion-comercios.html","registro-repartidores.html","incorporacion-repartidores.html","capacitacion-repartidores.html","aplicaciones.html","aplicaciones-clientes.html","aplicaciones-comercios.html","aplicaciones-repartidores.html"].includes(name)){assert.doesNotMatch(doc,/footer-social|data-footer-channel|https:\/\//);assert.match(doc,/<p>© 2026 DELIVER ASSETS\. Todos los derechos reservados\.<\/p>/);continue;}
-   if(name==="contacto.html"||name==="confianza.html"||name==="noticias.html"||name==="talento.html"){assert.doesNotMatch(doc,/footer-social|data-footer-channel|https:\/\//);assert.match(doc,/<p>© 2026 DELIVER ASSETS\. Todos los derechos reservados\.<\/p>/);continue;}
+   if(["registro-comercios.html","incorporacion-comercios.html","registro-repartidores.html","incorporacion-repartidores.html","capacitacion-repartidores.html","aplicaciones.html","aplicaciones-clientes.html","aplicaciones-comercios.html","aplicaciones-repartidores.html"].includes(name)){assert.doesNotMatch(doc,/footer-social|data-footer-channel|https:\/\//);assert.match(doc,/<p>© 2026 DESSET\. Todos los derechos reservados\.<\/p>/);continue;}
+   if(name==="contacto.html"||name==="confianza.html"||name==="noticias.html"||name==="talento.html"){assert.doesNotMatch(doc,/footer-social|data-footer-channel|https:\/\//);assert.match(doc,/<p>© 2026 DESSET\. Todos los derechos reservados\.<\/p>/);continue;}
    const footer=doc.match(/<nav class="footer-social"[^>]*>([\s\S]*?)<\/nav>/)?.[1];assert.ok(footer);
    const links=[...footer.matchAll(/href="([^"]+)" data-footer-channel="([^"]+)" aria-label="([^"]+)" target="_blank" rel="noopener noreferrer"/g)];
    assert.equal(links.length,5);assert.equal(new Set(links.map(m=>m[1])).size,5);
    for(const [,url,name,label] of links){assert.equal(approved.get(url),name);assert.equal(name,label);}
-   assert.match(doc,/<p>© 2026 DELIVER ASSETS\. Todos los derechos reservados\.<\/p>/);
+   assert.match(doc,/<p>© 2026 DESSET\. Todos los derechos reservados\.<\/p>/);
   }
   assert.doesNotMatch(docs["index.html"],/contact-bottom|contact-primary|social-links--official|Conoce los perfiles de DESSET/);
   const company=docs["empresa.html"];

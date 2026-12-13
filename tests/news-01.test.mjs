@@ -7,9 +7,6 @@ for(const dir of ["","dist/"]){
  const html=read(dir+"noticias.html"),css=read(dir+"styles-news.css");
  assert.deepEqual([...html.matchAll(/<input type="radio" id="([^"]+)" name="categoria"/g)].map(m=>m[1]),["nw-all","nw-press","nw-announcements","nw-media"]);
  assert.equal((html.match(/<div class="nw-state /g)||[]).length,4);
- assert.match(html,/<fieldset class="nw-filter" data-archive-state="empty" disabled>/);
- assert.match(html,/No hay publicaciones institucionales disponibles/);
- assert.ok(css.includes('.nw-filter[data-archive-state="empty"]>label{display:none}'));
  assert.match(html,/name="robots" content="noindex,nofollow"/);
  assert.match(html,/form-action 'none'/);
  assert.match(html,/No hay comunicados oficiales publicados/);

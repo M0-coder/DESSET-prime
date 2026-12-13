@@ -7,7 +7,7 @@ for(const dir of ["","dist/"]){
  const html=read(dir+"talento.html"),css=read(dir+"styles-careers.css");
  assert.match(html,/name="robots" content="noindex,nofollow"/);
  assert.match(html,/form-action 'none'/);
- assert.match(html,/no se anuncian vacantes[.;]/);
+ assert.match(html,/no se anuncian vacantes\./);
  assert.match(html,/no se reciben candidaturas\./);
  assert.match(html,/<h1>El futuro lo construyen las personas\.<\/h1>/);
  const hero=html.match(/<section class="ca-hero">[\s\S]*?<\/section>/)[0];
@@ -38,7 +38,7 @@ for(const dir of ["","dist/"]){
  assert.doesNotMatch(main,/<video\b/);
  assert.match(main,/No representan vacantes ni departamentos actualmente constituidos/);
  assert.match(main,/Proceso previsto, todavía no habilitado/);
- assert.match(main,/href="\.\/empresa\.html">Conoce DELIVER ASSETS/);
+ assert.match(main,/href="\.\/empresa\.html">Conoce DESSET/);
  assert.ok(Buffer.byteLength(css,"utf8")<=6500);
  });
 }
