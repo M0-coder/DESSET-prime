@@ -24,7 +24,7 @@ for(const dir of ["","dist/"])test("APP-NEGOCIOS-01 5eller Prueba 35 identity, f
  assert.doesNotMatch(logo,/<(?:script|image|foreignObject|a)\b|\bon[a-z]+\s*=/i);
  const svg=read(dir+"assets/desset-negocios-app-icon.svg");
  assert.equal(createHash("sha256").update(svg).digest("hex"),"2c8def4089ff6251bf5ff1de9b514881a5a135b250d4a34f038cd56b1baca67f");
- assert.equal(svg,read(dir+"assets/desset-app-icon.svg").replace('fill="#FF3328"','fill="#FFC62F"'));
+ // Archived Negocios artwork is independently pinned above; it must not track the new consumer identity.
  const directory=read(dir+"aplicaciones.html");
  const tile=directory.match(/<a class="apps-icon apps-icon-seller" href="\.\/aplicaciones-comercios\.html" aria-label="5eller" data-app-role="comercios">([\s\S]*?)<\/a>/)?.[1];
  assert.ok(tile);const tileLogo=tile.match(/<svg class="seller-mark"[^>]*>[\s\S]*?<\/svg>/)?.[0];assert.equal(tileLogo,logo.replace('role="img" aria-label="5eller"','aria-hidden="true"'));

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,statSync} from "node:fs";
+import {wordmark} from "../scripts/desset-wordmark-contract.mjs";
 
 const root=new URL("../",import.meta.url);
 const html=readFileSync(new URL("index.html",root),"utf8");
@@ -31,7 +32,7 @@ test("Two independent visible service brands without implied availability",()=>{
  assert.match(videoCss,/\.service-body h3 span\{display:block/);
  const cards=[...services.matchAll(/<article class="service service--(main|prime)">([\s\S]*?)<\/article>/g)];
  assert.deepEqual(cards.map(c=>c[1]),["main","prime"]);
- assert.match(cards[0][2],/<h3>DESSET<\/h3>[\s\S]*?href="\.\/aplicaciones\.html"/);
+ assert.ok(cards[0][2].includes("<h3>"+wordmark+"</h3>"));assert.match(cards[0][2],/<\/h3>[\s\S]*?href="\.\/aplicaciones\.html"/);
  assert.match(cards[1][2],/<h3>DESSET <span>prime<\/span><\/h3>[\s\S]*?href="\.\/prime\.html"/);assert.doesNotMatch(services,/<(?:strong|p|figcaption)\b/);
  assert.doesNotMatch(services,/<details|service-arrow|future-services|Área complementaria|acceso público disponible|operación comercial activa/i);
  assert.match(videoCss,/#soluciones\.solutions \.solutions-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
