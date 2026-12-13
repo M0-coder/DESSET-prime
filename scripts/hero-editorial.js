@@ -13,10 +13,10 @@
     active=index;
     cues.forEach((cue,i)=>cue.setAttribute('aria-hidden',String(i!==index)));
   }
-  function fallback(){v.removeAttribute('data-ready');show(0);}
+  function fallback(){v.removeAttribute('data-ready');v.dataset.error='true';show(0);}
   function allowed(){return paintReady&&!reduced.matches&&!document.hidden&&visible;}
   // Give the approved first-paint poster priority before initiating media decoding.
-  // No measurement detection or fixed playback delay: wait for page readiness and an idle slot.
+  // Start after the actual poster decodes, not after unrelated images finish loading.
   function prepare(){
     if(queued)return;
     queued=true;
@@ -31,7 +31,7 @@
     try{
       await v.play();
       if(!allowed()){v.pause();return;}
-      v.dataset.ready='true';show(v.currentTime);
+      delete v.dataset.error;v.dataset.ready='true';show(v.currentTime);
     }catch{if(allowed())fallback();}
     finally{starting=false;}
   }
@@ -48,6 +48,8 @@
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.1;if(visible)void play();else v.pause();},{threshold:.1});
     observer.observe(v.parentElement);
   }
-  if(document.readyState==='complete'||typeof window==='undefined')prepare();
+  const poster=v.parentElement?.querySelector?.('img');
+  if(poster&&typeof poster.decode==='function')poster.decode().then(prepare,prepare);
+  else if(document.readyState==='complete'||typeof window==='undefined')prepare();
   else window.addEventListener('load',prepare,{once:true});
 })();
