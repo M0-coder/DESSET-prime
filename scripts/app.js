@@ -42,6 +42,9 @@ if(typeof window!=="undefined"&&typeof document.querySelectorAll==="function"){
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)");
  for(const video of document.querySelectorAll("#soluciones .service-video, .apps-hero--video .apps-hero-video, #empresa-destacada .ir-video")){
   let visible=false;
+  // Home cards are secondary media: require substantial visibility before starting decoding.
+  // Once loaded, retain the existing 15% pause/resume behavior. The app hero is unchanged.
+  const startThreshold=video.closest?.("#soluciones,#empresa-destacada") ? .6 : .15;
   const sync=()=>{
    if(!visible||document.hidden||reduced?.matches){video.pause();return;}
    video.muted=true;video.loop=true;
@@ -51,7 +54,7 @@ if(typeof window!=="undefined"&&typeof document.querySelectorAll==="function"){
   document.addEventListener("visibilitychange",sync);
   reduced?.addEventListener?.("change",sync);
   if(typeof window.IntersectionObserver==="function"){
-   new window.IntersectionObserver(entries=>{visible=!!entries[0]?.isIntersecting&&entries[0].intersectionRatio>=.15;sync();},{threshold:.15}).observe(video);
+   new window.IntersectionObserver(entries=>{const threshold=video.getAttribute("src") ? .15 : startThreshold;visible=!!entries[0]?.isIntersecting&&entries[0].intersectionRatio>=threshold;sync();},{threshold:[...new Set([.15,startThreshold])]}).observe(video);
   }
  }
 }

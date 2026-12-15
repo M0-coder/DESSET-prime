@@ -13,10 +13,10 @@
     active=index;
     cues.forEach((cue,i)=>cue.setAttribute('aria-hidden',String(i!==index)));
   }
-  function fallback(){v.removeAttribute('data-ready');show(0);}
+  function fallback(){v.removeAttribute('data-ready');v.dataset.error='true';show(0);}
   function allowed(){return paintReady&&!reduced.matches&&!document.hidden&&visible;}
   // Give the approved first-paint poster priority before initiating media decoding.
-  // No measurement detection or fixed playback delay: wait for page readiness and an idle slot.
+  // Schedule playback once initial page loading settles; the native poster remains visible.
   function prepare(){
     if(queued)return;
     queued=true;
@@ -31,7 +31,7 @@
     try{
       await v.play();
       if(!allowed()){v.pause();return;}
-      v.dataset.ready='true';show(v.currentTime);
+      delete v.dataset.error;v.dataset.ready='true';show(v.currentTime);
     }catch{if(allowed())fallback();}
     finally{starting=false;}
   }

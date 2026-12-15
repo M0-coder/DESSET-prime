@@ -13,6 +13,9 @@ function check(html){
  assert.ok(index<html.indexOf('href="./fonts/'));
  const mainStyle=html.match(/href="\.\/styles\.css\?v=[a-f0-9]{40}"/);
  assert.ok(mainStyle&&index<mainStyle.index);
+ const fonts=all.filter(x=>x.tag.includes('as="font"'));const styles=[...html.matchAll(/<link rel="stylesheet"[^>]*>/g)];
+ assert.equal(fonts.length,2);assert.equal(styles.length,8);assert.ok(fonts.every(x=>x.index>styles.at(-1).index&&x.tag.includes('fetchpriority="low"')),"Stylesheets are discovered before lower-priority font preloads");
+ assert.match(html,/class="prime-photo-image"[^>]*decoding="sync" loading="eager" fetchpriority="high"/);
  assert.match(html,/class="prime-photo-image"[^>]*src="\.\/assets\/desset-hero-editorial-poster\.webp"[^>]*loading="eager" fetchpriority="high"/);
  assert.match(html,/data-src="\.\/assets\/desset-hero-editorial\.mp4" muted loop playsinline preload="none"/);
  assert.match(html,/name="robots" content="noindex,nofollow"/);

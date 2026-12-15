@@ -7,7 +7,7 @@ import {reviewEditorialHomeHero} from "../scripts/prime-manual-cutover-gate.mjs"
 const read=p=>readFileSync(new URL("../"+p,import.meta.url));
 const approved=[{"path":"assets/desset-hero-editorial.mp4","sha256":"76944235866393f12d88c4ce3869cdf984a13805638af441747f59f318a725b0","bytes":6958330,"kind":"video"},{"path":"assets/desset-hero-editorial-poster.webp","sha256":"e5e3722b910fbc76570c4d9195a44e3508fc3bf56ea1350b2952251af8e3f97b","bytes":51140,"kind":"poster"}];
 test("HERO-EDITORIAL-01 exact authorized media and truthful provenance",()=>{const m=JSON.parse(read("config/prime-selected-media.json"));assert.equal(reviewEditorialHomeHero(m).accepted,true);for(const a of approved){const data=read(a.path);assert.equal(data.length,a.bytes);assert.equal(createHash("sha256").update(data).digest("hex"),a.sha256);}const changed=structuredClone(m);changed.editorial_home_hero.assets[0].sha256="0".repeat(64);assert.equal(reviewEditorialHomeHero(changed).accepted,false);for(const mutate of [x=>x.editorial_home_hero.source_clips[0].id="0000000",x=>x.editorial_home_hero.release_authorized=true,x=>x.editorial_home_hero.exclusive_ownership_claim=true,x=>x.editorial_home_hero.assets[1].sha256="0".repeat(64)]){const candidate=structuredClone(m);mutate(candidate);assert.equal(reviewEditorialHomeHero(candidate).accepted,false);}});
-test("HERO-EDITORIAL-01 local poster and deferred video, no native video controls and unchanged indexing",()=>{const h=read("index.html").toString(),s=read("styles-hero-editorial.css").toString(),j=read("scripts/hero-editorial.js").toString();assert.match(h,/name="robots" content="noindex,nofollow"/);assert.match(h,/class="brand-mark" src="\.\/assets\/deliver-assets-mark\.png"/);assert.match(h,/width="1920" height="960"/);assert.match(h,/data-src="\.\/assets\/desset-hero-editorial\.mp4" muted loop playsinline preload="none"/);assert.doesNotMatch(h,/desset-editorial-toggle|class="institutional-recent"/);assert.doesNotMatch(h,/<button[^>]*class="hero-message-pause"|aria-controls="hero-messages desset-editorial-video"/);assert.doesNotMatch(h,/<video[^>]*\scontrols\b/);assert.match(h,/class="desset-home-cinematic"/);assert.match(h,/href="\.\/mision-vision-valores\.html#proposito"/);assert.match(s,/height:78svh/);assert.match(s,/margin:-36px auto 0/);assert.match(s,/position:absolute;inset:0 0 auto/);assert.match(s,/prefers-reduced-motion:reduce/);assert.doesNotMatch(j,/userPaused|hero-message-pause/);assert.doesNotMatch(j,/editorial-toggle/);assert.match(j,/reduced\.matches/);assert.match(j,/document\.hidden/);assert.doesNotMatch(j,/fetch\s*\(|eval\s*\(/);});
+test("HERO-EDITORIAL-01 local poster and deferred video, no native video controls and unchanged indexing",()=>{const h=read("index.html").toString(),s=read("styles-hero-editorial.css").toString(),j=read("scripts/hero-editorial.js").toString();assert.match(h,/name="robots" content="noindex,nofollow"/);assert.match(h,/class="brand-mark" src="\.\/assets\/deliver-assets-mark\.png"/);assert.match(h,/width="1920" height="960"/);assert.match(h,/id="desset-editorial-video" poster="\.\/assets\/desset-hero-editorial-poster\.webp"/);assert.match(h,/data-src="\.\/assets\/desset-hero-editorial\.mp4" muted loop playsinline preload="none"/);assert.doesNotMatch(h,/desset-editorial-toggle|class="institutional-recent"/);assert.doesNotMatch(h,/<button[^>]*class="hero-message-pause"|aria-controls="hero-messages desset-editorial-video"/);assert.doesNotMatch(h,/<video[^>]*\scontrols\b/);assert.match(h,/class="desset-home-cinematic"/);assert.match(h,/href="\.\/mision-vision-valores\.html#proposito"/);assert.match(s,/height:78svh/);assert.match(s,/margin:-36px auto 0/);assert.match(s,/position:absolute;inset:0 0 auto/);assert.match(s,/prefers-reduced-motion:reduce/);assert.doesNotMatch(j,/userPaused|hero-message-pause/);assert.doesNotMatch(j,/editorial-toggle/);assert.match(j,/reduced\.matches/);assert.match(j,/document\.hidden/);assert.doesNotMatch(j,/fetch\s*\(|eval\s*\(/);});
 
 test("HERO-MESSAGES-01 exact approved copy, measured scene cuts and no independent timer",()=>{
  const html=read("index.html").toString(),js=read("scripts/hero-editorial.js").toString();
@@ -37,7 +37,7 @@ test("HERO-MESSAGES-01 playback, real cut points, looping, visibility, error and
  doc.hidden=true;doc.events.visibilitychange();assert.equal(v.paused,true);
  doc.hidden=false;doc.events.visibilitychange();await new Promise(resolve=>setImmediate(resolve));assert.equal(v.paused,false);
  v.currentTime=7.8;v.events.timeupdate();assert.equal(active(),3);
- v.events.error();assert.equal(v.dataset.ready,undefined);assert.equal(active(),0);
+ v.events.error();assert.equal(v.dataset.ready,undefined);assert.equal(v.dataset.error,"true");assert.equal(active(),0);
  reduced.matches=true;reduced.events.change();assert.equal(v.paused,true);assert.equal(v.dataset.ready,undefined);assert.equal(active(),0);
 });
 
@@ -55,4 +55,12 @@ test("PERF-01 editorial video waits for load and idle, preserves visibility and 
  observe([{isIntersecting:true,intersectionRatio:.05}]);assert.equal(v.paused,true);
  reduced.matches=true;observe([{isIntersecting:true,intersectionRatio:.8}]);assert.equal(v.paused,true);
  reduced.matches=false;mediaEvents.change();await new Promise(resolve=>setImmediate(resolve));assert.equal(v.paused,false);
+});
+
+
+test("PERF-02 native poster stays visible before playback and falls back on video errors",()=>{
+ const css=read("styles-hero-editorial.css").toString(),html=read("index.html").toString();
+ assert.match(html,/id="desset-editorial-video" poster="\.\/assets\/desset-hero-editorial-poster\.webp"/);
+ assert.match(css,/\.desset-editorial-media video\{opacity:1\}/);
+ assert.match(css,/video\[data-error="true"\]\{opacity:0\}/);
 });
